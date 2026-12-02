@@ -9,6 +9,10 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
+const useSSL =
+  String(process.env.DB_SSL || "").toLowerCase() === "true" ||
+  String(process.env.DB_HOST || "").includes("tidbcloud.com");
+
 const pool = mysql.createPool({
   host: process.env.DB_HOST || "localhost",
   port: Number(process.env.DB_PORT || 3306),
@@ -18,6 +22,14 @@ const pool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
+  ...(useSSL
+    ? {
+        ssl: {
+          minVersion: "TLSv1.2",
+          rejectUnauthorized: true,
+        },
+      }
+    : {}),
 });
 
 function parseJsonField(val, fallback) {
@@ -333,7 +345,7 @@ async function initDB() {
       "✅ Data awal layanan Gokematian Pekanbaru berhasil dimasukkan!",
     );
   }
-  console.log("✅ MySQL Laragon terhubung & siap digunakan!");
+  console.log("✅ Database MySQL terhubung & siap digunakan!");
 }
 
 // API LAYANAN
