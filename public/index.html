@@ -1,0 +1,4199 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gokematian — Layanan Pemakaman & Kedukaan Terpadu Pekanbaru</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: #f1f5f5;
+        color: #1e293b;
+      }
+      .gkm-header {
+        background: linear-gradient(
+          135deg,
+          #064e3b 0%,
+          #0f766e 55%,
+          #0d9488 100%
+        );
+      }
+      .gkm-hero {
+        background:
+          radial-gradient(
+            circle at top right,
+            rgba(251, 191, 36, 0.18),
+            transparent 45%
+          ),
+          linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+      }
+      .card-product {
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .card-product:hover {
+        transform: translateY(-4px);
+        border-color: #0d9488;
+        box-shadow: 0 16px 30px -10px rgba(15, 118, 110, 0.2);
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #94a3b8;
+        border-radius: 999px;
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-teal-700 selection:text-white">
+    <!-- HEADER UTAMA -->
+    <header class="gkm-header text-white sticky top-0 z-40 shadow-lg">
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6">
+        <!-- Top Navigation Bar -->
+        <div
+          class="flex flex-wrap justify-between items-center text-[11px] sm:text-xs py-2 border-b border-white/15 text-teal-100 gap-2"
+        >
+          <div class="flex items-center space-x-2.5 sm:space-x-4">
+            <button
+              type="button"
+              onclick="openModal('modal-mitra')"
+              class="hover:text-amber-300 transition flex items-center gap-1.5 font-medium cursor-pointer"
+            >
+              <i
+                data-lucide="building-2"
+                class="w-3.5 h-3.5 text-amber-300"
+              ></i>
+              Portal Mitra & Admin TPU
+            </button>
+            <span class="text-white/30">|</span>
+            <button
+              type="button"
+              onclick="bukaPesananSaya('Semua')"
+              class="hover:text-amber-300 transition flex items-center gap-1.5 font-medium cursor-pointer"
+            >
+              <i
+                data-lucide="receipt-text"
+                class="w-3.5 h-3.5 text-amber-300"
+              ></i>
+              Pesanan Saya & Aduan
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <a
+              href="tel:0895403259122"
+              title="Telepon langsung petugas Siaga 24 Jam"
+              class="inline-flex items-center gap-1.5 bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/30 text-amber-200 px-2.5 py-0.5 rounded-full font-semibold transition"
+            >
+              <span
+                class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-ping"
+              ></span>
+              <i data-lucide="phone-call" class="w-3 h-3 text-amber-300"></i>
+              <span>Siaga 24 Jam: 0895-4032-59122</span>
+            </a>
+            <button
+              type="button"
+              onclick="openModal('modal-bantuan')"
+              class="hidden md:inline-flex items-center gap-1 text-[11px] text-teal-100 hover:text-amber-300 underline underline-offset-2 transition cursor-pointer"
+            >
+              Pusat Bantuan
+            </button>
+            <span
+              id="jam-wib"
+              class="hidden sm:inline font-mono font-semibold text-white/90 bg-black/20 px-2.5 py-0.5 rounded-md"
+            ></span>
+          </div>
+        </div>
+
+        <!-- Main Brand & Search Bar -->
+        <div
+          class="py-3 sm:py-4 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 sm:gap-6"
+        >
+          <a
+            href="#"
+            onclick="resetFilter()"
+            class="flex items-center gap-2.5 sm:gap-3 shrink-0 group"
+          >
+            <div
+              class="bg-white text-teal-800 p-2 sm:p-2.5 rounded-2xl shadow-md group-hover:scale-105 transition"
+            >
+              <i
+                data-lucide="heart-handshake"
+                class="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.2]"
+              ></i>
+            </div>
+            <div>
+              <div
+                class="text-lg sm:text-2xl font-extrabold tracking-tight leading-none"
+              >
+                Gokematian
+              </div>
+              <div
+                class="text-[10px] sm:text-[11px] text-teal-200 mt-1 font-medium"
+              >
+                Layanan Kedukaan Terpadu Pekanbaru
+              </div>
+            </div>
+          </a>
+
+          <!-- Pesanan Saya Shortcut -->
+          <div class="flex items-center gap-2 shrink-0 lg:order-3">
+            <button
+              type="button"
+              onclick="bukaPesananSaya('Semua')"
+              title="Pesanan Saya"
+              class="relative p-2.5 sm:p-3 bg-white/10 hover:bg-white/20 border border-white/15 rounded-2xl transition group cursor-pointer"
+            >
+              <i
+                data-lucide="clipboard-list"
+                class="w-5 h-5 sm:w-6 sm:h-6 group-hover:scale-105 transition"
+              ></i>
+              <span
+                id="badge-pesanan-saya"
+                class="hidden absolute -top-1.5 -right-1.5 bg-emerald-400 text-slate-950 text-[11px] font-extrabold min-w-[22px] h-[22px] items-center justify-center px-1 rounded-full shadow border-2 border-teal-800"
+                >0</span
+              >
+            </button>
+          </div>
+
+          <!-- Search Bar & Akses Cepat -->
+          <div class="w-full lg:flex-1 lg:max-w-2xl lg:order-2">
+            <div
+              class="bg-white rounded-xl p-1 sm:p-1.5 flex items-center shadow-md focus-within:ring-1 focus-within:ring-amber-300 transition"
+            >
+              <i
+                data-lucide="search"
+                class="w-4 h-4 text-slate-400 ml-2.5 shrink-0"
+              ></i>
+              <input
+                type="text"
+                id="input-cari"
+                onkeyup="filterLayanan()"
+                onkeydown="
+                  if (event.key === 'Enter') {
+                    event.preventDefault();
+                    jalankanPencarian();
+                  }
+                "
+                placeholder="Cari ambulans jenazah, TPU, paket kedukaan, info akta kematian Dukcapil..."
+                class="w-full px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none"
+              />
+              <button
+                type="button"
+                id="btn-cari-layanan"
+                onclick="jalankanPencarian()"
+                class="bg-teal-700 hover:bg-teal-800 active:scale-95 transition text-white px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0 shadow-sm cursor-pointer"
+              >
+                Cari
+              </button>
+            </div>
+            <div
+              class="flex items-center gap-2.5 sm:gap-3 text-[10px] sm:text-[11px] text-teal-100/90 mt-1.5 sm:mt-2 pl-1 overflow-x-auto whitespace-nowrap"
+            >
+              <span class="text-teal-300/80 shrink-0">Akses Cepat:</span>
+              <button
+                type="button"
+                onclick="aksesCepatLayanan('Ambulans')"
+                class="hover:text-amber-300 transition cursor-pointer shrink-0"
+              >
+                Ambulans Jenazah
+              </button>
+              <span class="text-white/25">•</span>
+              <button
+                type="button"
+                onclick="bukaDirektoriTPU()"
+                class="hover:text-amber-300 transition cursor-pointer shrink-0"
+              >
+                12 TPU & Krematorium
+              </button>
+              <span class="text-white/25">•</span>
+              <button
+                type="button"
+                onclick="openModal('modal-akta')"
+                class="hover:text-amber-300 transition cursor-pointer shrink-0"
+              >
+                Syarat Akta Kematian
+              </button>
+              <span class="text-white/25">•</span>
+              <button
+                type="button"
+                onclick="openModal('modal-panduan')"
+                class="hover:text-amber-300 transition cursor-pointer shrink-0"
+              >
+                Tata Cara Pemakaman
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <!-- HERO BANNER & PANEL STATUS -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div
+          class="lg:col-span-8 gkm-hero rounded-3xl p-6 sm:p-8 text-white flex flex-col justify-between relative overflow-hidden shadow-md"
+        >
+          <div class="relative z-10 max-w-xl space-y-3">
+            <div
+              class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 text-amber-300 text-xs font-bold px-3 py-1 rounded-full"
+            >
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              Inklusif Lintas Agama • Resmi Kota Pekanbaru
+            </div>
+            <h1
+              class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight"
+            >
+              Pendampingan Kedukaan & Pemakaman dalam Satu Klik
+            </h1>
+            <p class="text-xs sm:text-sm text-teal-100/90 leading-relaxed">
+              Akses cepat ambulans jenazah 24 jam, pencarian lokasi TPU &
+              krematorium, informasi syarat akta kematian Dukcapil, serta
+              panduan tata cara pemakaman secara transparan.
+            </p>
+          </div>
+
+          <div
+            class="relative z-10 flex flex-wrap items-center gap-3 mt-6 pt-4 border-t border-white/15"
+          >
+            <button
+              type="button"
+              onclick="bukaAmbulansDarurat()"
+              class="bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-extrabold text-xs px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2 cursor-pointer"
+            >
+              <i data-lucide="siren" class="w-4 h-4"></i> Pesan Ambulans Darurat
+            </button>
+            <button
+              type="button"
+              onclick="bukaDirektoriTPU()"
+              class="bg-white/15 hover:bg-white/25 active:scale-95 backdrop-blur-sm border border-white/25 text-white font-bold text-xs px-5 py-3 rounded-xl transition flex items-center gap-2 cursor-pointer"
+            >
+              <i data-lucide="map-pinned" class="w-4 h-4"></i> Cek Lokasi TPU &
+              Krematorium
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200/80 flex flex-col justify-between shadow-sm"
+        >
+          <div>
+            <div
+              class="flex items-center justify-between pb-3 border-b border-slate-100"
+            >
+              <span
+                class="text-xs font-extrabold uppercase tracking-wider text-slate-700 flex items-center gap-1.5"
+              >
+                <i data-lucide="activity" class="w-4 h-4 text-teal-700"></i>
+                Kesiapan Pekanbaru
+              </span>
+              <span
+                class="inline-flex items-center gap-1.5 text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full font-bold"
+              >
+                <span
+                  class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"
+                ></span>
+                Online 24/7
+              </span>
+            </div>
+
+            <div class="divide-y divide-slate-100 text-xs mt-2">
+              <div class="py-3 flex justify-between items-center">
+                <span class="text-slate-500 flex items-center gap-2"
+                  ><i data-lucide="ambulance" class="w-4 h-4 text-teal-600"></i>
+                  Armada Standby</span
+                >
+                <span class="font-extrabold text-slate-800"
+                  >14 Unit (12 Kec.)</span
+                >
+              </div>
+              <div class="py-3 flex justify-between items-center">
+                <span class="text-slate-500 flex items-center gap-2"
+                  ><i data-lucide="landmark" class="w-4 h-4 text-teal-600"></i>
+                  Direktori TPU & Kremasi</span
+                >
+                <span class="font-extrabold text-slate-800"
+                  >12 Lokasi Resmi</span
+                >
+              </div>
+              <div class="py-3 flex justify-between items-center">
+                <span class="text-slate-500 flex items-center gap-2"
+                  ><i data-lucide="wallet" class="w-4 h-4 text-teal-600"></i>
+                  Metode Pembayaran</span
+                >
+                <span class="font-extrabold text-teal-700"
+                  >QRIS, VA, Bank, E-Wallet</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="mt-4 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/80 rounded-2xl p-3.5 text-xs text-amber-950 flex items-start gap-2.5"
+          >
+            <i
+              data-lucide="hand-heart"
+              class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"
+            ></i>
+            <div>
+              <span class="font-extrabold">Voucher Subsidi Sosial:</span>
+              Aktifkan potongan Rp 150.000 saat pemesanan untuk meringankan
+              biaya kedukaan keluarga.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYANAN UTAMA MASYARAKAT -->
+      <section
+        id="bagian-kategori"
+        class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm"
+      >
+        <div class="flex items-center justify-between mb-4">
+          <h2
+            class="text-xs font-extrabold text-slate-500 uppercase tracking-wider flex items-center gap-2"
+          >
+            <i data-lucide="grid-2x2" class="w-4 h-4 text-teal-700"></i>
+            Layanan Utama Masyarakat
+          </h2>
+          <button
+            type="button"
+            onclick="resetFilter()"
+            class="text-xs font-bold text-teal-700 hover:underline cursor-pointer"
+          >
+            Tampilkan Semua
+          </button>
+        </div>
+        <div
+          class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"
+          id="daftar-kategori"
+        >
+          <button
+            type="button"
+            onclick="pilihKategori('Semua', this)"
+            class="kat-btn p-3.5 rounded-2xl border-2 border-teal-600 bg-teal-50/70 text-teal-900 flex flex-col items-center gap-2 transition text-center cursor-pointer"
+          >
+            <div
+              class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center shadow-sm"
+            >
+              <i data-lucide="layout-grid" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs font-extrabold leading-tight"
+              >Semua Layanan</span
+            >
+          </button>
+
+          <button
+            type="button"
+            onclick="pilihKategori('Ambulans', this)"
+            class="kat-btn p-3.5 rounded-2xl border border-slate-200 hover:border-teal-500 hover:bg-slate-50 flex flex-col items-center gap-2 transition text-center cursor-pointer"
+          >
+            <div
+              class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center"
+            >
+              <i data-lucide="ambulance" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs font-bold text-slate-700 leading-tight"
+              >Ambulans Jenazah</span
+            >
+          </button>
+
+          <button
+            type="button"
+            onclick="openModal('modal-akta')"
+            class="p-3.5 rounded-2xl border border-slate-200 hover:border-sky-500 hover:bg-sky-50/50 flex flex-col items-center gap-2 transition text-center cursor-pointer"
+          >
+            <div
+              class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center"
+            >
+              <i data-lucide="file-badge" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs font-bold text-slate-700 leading-tight"
+              >Info Akta Kematian</span
+            >
+          </button>
+
+          <button
+            type="button"
+            onclick="openModal('modal-panduan')"
+            class="p-3.5 rounded-2xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 flex flex-col items-center gap-2 transition text-center cursor-pointer"
+          >
+            <div
+              class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center"
+            >
+              <i data-lucide="book-open-check" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs font-bold text-slate-700 leading-tight"
+              >Panduan Tata Cara Pemakaman</span
+            >
+          </button>
+
+          <button
+            type="button"
+            onclick="openModal('modal-bantuan')"
+            class="p-3.5 rounded-2xl border border-slate-200 hover:border-rose-500 hover:bg-rose-50/50 flex flex-col items-center gap-2 transition text-center cursor-pointer"
+          >
+            <div
+              class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center"
+            >
+              <i data-lucide="headset" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs font-bold text-slate-700 leading-tight"
+              >Pusat Bantuan & Pengaduan</span
+            >
+          </button>
+        </div>
+      </section>
+
+      <!-- BAR FILTER & SORTING -->
+      <section
+        id="bagian-katalog"
+        class="bg-white rounded-2xl px-5 py-3.5 border border-slate-200/80 flex flex-wrap items-center justify-between gap-3 shadow-sm"
+      >
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <span class="text-slate-500 font-bold flex items-center gap-1.5">
+            <i
+              data-lucide="sliders-horizontal"
+              class="w-3.5 h-3.5 text-teal-700"
+            ></i>
+            Tata Cara Keyakinan:
+          </span>
+          <select
+            id="filter-agama"
+            onchange="filterLayanan()"
+            class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-bold text-slate-700 focus:outline-teal-600 cursor-pointer"
+          >
+            <option value="Semua">Semua Agama & Umum</option>
+            <option value="Umum">Umum</option>
+            <option value="Islam">Islam</option>
+            <option value="Kristen">Kristen / Katolik</option>
+            <option value="Buddha">Buddha / Konghucu</option>
+          </select>
+          <span
+            id="jumlah-hasil"
+            class="text-slate-400 font-medium hidden sm:inline"
+          ></span>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-slate-500 font-bold">Urutkan:</span>
+          <select
+            id="urutkan-harga"
+            onchange="filterLayanan()"
+            class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-bold text-slate-700 focus:outline-teal-600 cursor-pointer"
+          >
+            <option value="populer">Paling Sering Dipesan</option>
+            <option value="termurah">Biaya Terendah</option>
+            <option value="termahal">Biaya Tertinggi</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- GRID KATALOG LAYANAN -->
+      <section>
+        <div
+          id="grid-layanan"
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"
+        ></div>
+      </section>
+    </main>
+
+    <!-- FOOTER RESMI -->
+    <footer class="bg-white border-t border-slate-200 mt-14">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500"
+      >
+        <div class="flex items-center gap-2.5">
+          <div class="bg-teal-700 text-white p-1.5 rounded-lg">
+            <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+          </div>
+          <span class="font-extrabold text-slate-800"
+            >Gokematian Pekanbaru</span
+          >
+          <span>• Layanan Kedukaan Inklusif Lintas Agama</span>
+        </div>
+        <div>
+          Terintegrasi PostgreSQL & Multi-Payment • Siaga 24 Jam Kota Pekanbaru
+        </div>
+      </div>
+    </footer>
+
+    <!-- MODAL 1: INFORMASI & SYARAT AKTA KEMATIAN -->
+    <div
+      id="modal-akta"
+      class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200"
+      >
+        <div
+          class="gkm-header text-white px-6 py-4 flex justify-between items-center"
+        >
+          <h3 class="font-bold text-base flex items-center gap-2">
+            <i data-lucide="file-badge" class="w-5 h-5 text-amber-300"></i>
+            Informasi & Syarat Akta Kematian (Disdukcapil Pekanbaru)
+          </h3>
+          <button
+            type="button"
+            onclick="closeModal('modal-akta')"
+            class="hover:bg-white/20 p-1.5 rounded-xl transition cursor-pointer"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div class="p-6 space-y-4 max-h-[82vh] overflow-y-auto text-xs">
+          <div
+            class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-sky-950"
+          >
+            <div class="font-extrabold text-sm mb-1.5">
+              Checklist Dokumen Wajib (Centang jika sudah siap):
+            </div>
+            <div class="space-y-1.5 text-sky-900">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" class="accent-sky-700 w-4 h-4" />
+                Surat Keterangan Kematian dari RS / Puskesmas / Lurah setempat
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" class="accent-sky-700 w-4 h-4" />
+                Asli & Fotokopi Kartu Keluarga (KK) serta KTP-el Almarhum
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" class="accent-sky-700 w-4 h-4" />
+                Fotokopi KTP-el Pelapor (ahli waris / keluarga)
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" class="accent-sky-700 w-4 h-4" />
+                Formulir Pelaporan Pencatatan Sipil (F-2.01)
+              </label>
+            </div>
+          </div>
+
+          <div
+            class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2"
+          >
+            <div class="font-extrabold text-sm text-slate-800">
+              Alur Penerbitan Resmi (Gratis di Disdukcapil):
+            </div>
+            <ol
+              class="list-decimal pl-5 space-y-1.5 text-slate-600 leading-relaxed"
+            >
+              <li>
+                <strong>Siapkan Berkas:</strong> Lengkapi surat keterangan
+                kematian dari RS/Puskesmas/Kelurahan beserta berkas persyaratan
+                di atas.
+              </li>
+              <li>
+                <strong>Ajukan Online atau Tatap Muka:</strong> Unggah berkas
+                secara daring melalui portal resmi
+                <strong>SiPenduduk Pekanbaru</strong>, atau datang langsung ke
+                loket Disdukcapil / Mal Pelayanan Publik (MPP) Kota Pekanbaru.
+              </li>
+              <li>
+                <strong>Terbit Akta & KK Baru:</strong> Setelah diverifikasi
+                petugas Disdukcapil, Akta Kematian TTE (Tanda Tangan Elektronik)
+                dan pembaruan Kartu Keluarga dikirim melalui email pemohon untuk
+                dicetak mandiri atau diambil di loket.
+              </li>
+            </ol>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <a
+              href="https://sipenduduk.pekanbaru.go.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 min-w-[200px] bg-sky-700 hover:bg-sky-800 text-white font-extrabold py-3 px-4 rounded-xl text-center transition flex items-center justify-center gap-2 shadow-md"
+            >
+              <i data-lucide="globe" class="w-4 h-4"></i> Ajukan Online
+              (SiPenduduk)
+            </a>
+            <a
+              href="https://disdukcapil.pekanbaru.go.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="border-2 border-sky-700 text-sky-800 hover:bg-sky-50 font-extrabold py-3 px-4 rounded-xl text-center transition flex items-center justify-center gap-1.5"
+            >
+              <i data-lucide="external-link" class="w-4 h-4"></i> Web
+              Disdukcapil
+            </a>
+            <button
+              type="button"
+              onclick="closeModal('modal-akta')"
+              class="border-2 border-slate-300 text-slate-700 hover:bg-slate-50 font-extrabold py-3 px-5 rounded-xl transition cursor-pointer"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 2: PANDUAN TATA CARA PEMAKAMAN -->
+    <div
+      id="modal-panduan"
+      class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200"
+      >
+        <div
+          class="gkm-header text-white px-6 py-4 flex justify-between items-center"
+        >
+          <h3 class="font-bold text-base flex items-center gap-2">
+            <i data-lucide="book-open-check" class="w-5 h-5 text-amber-300"></i>
+            Panduan Tata Cara Pemakaman Sesuai Keyakinan
+          </h3>
+          <button
+            type="button"
+            onclick="closeModal('modal-panduan')"
+            class="hover:bg-white/20 p-1.5 rounded-xl transition cursor-pointer"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div class="p-6 space-y-4 max-h-[82vh] overflow-y-auto text-xs">
+          <div class="grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              onclick="pilihTabPanduan('Islam', this)"
+              class="tab-panduan py-2.5 px-3 rounded-xl font-extrabold border-2 border-teal-700 bg-teal-50 text-teal-900 transition cursor-pointer"
+            >
+              Islam
+            </button>
+            <button
+              type="button"
+              onclick="pilihTabPanduan('Kristen', this)"
+              class="tab-panduan py-2.5 px-3 rounded-xl font-bold border border-slate-200 text-slate-600 hover:border-teal-400 transition cursor-pointer"
+            >
+              Kristen / Katolik
+            </button>
+            <button
+              type="button"
+              onclick="pilihTabPanduan('Buddha', this)"
+              class="tab-panduan py-2.5 px-3 rounded-xl font-bold border border-slate-200 text-slate-600 hover:border-teal-400 transition cursor-pointer"
+            >
+              Buddha / Konghucu
+            </button>
+          </div>
+
+          <div
+            id="isi-tab-panduan"
+            class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2.5"
+          ></div>
+
+          <div class="flex justify-end pt-1">
+            <button
+              type="button"
+              onclick="closeModal('modal-panduan')"
+              class="border-2 border-slate-300 hover:bg-slate-50 text-slate-700 font-extrabold py-2.5 px-6 rounded-xl transition cursor-pointer"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 3: PUSAT BANTUAN & PENGADUAN -->
+    <div
+      id="modal-bantuan"
+      class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200"
+      >
+        <div
+          class="gkm-header text-white px-6 py-4 flex justify-between items-center"
+        >
+          <h3 class="font-bold text-base flex items-center gap-2">
+            <i data-lucide="headset" class="w-5 h-5 text-amber-300"></i>
+            Pusat Bantuan & Pengaduan Masyarakat
+          </h3>
+          <button
+            type="button"
+            onclick="closeModal('modal-bantuan')"
+            class="hover:bg-white/20 p-1.5 rounded-xl transition cursor-pointer"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div class="p-6 space-y-4 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <a
+              href="https://wa.me/62895403259122?text=Halo%20Admin%20Gokematian%20Pekanbaru,%20saya%20membutuhkan%20bantuan%20layanan%20kedukaan."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 px-4 rounded-2xl shadow-md transition flex items-center justify-center gap-2"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4"></i> Chat WhatsApp
+            </a>
+            <a
+              href="tel:0895403259122"
+              class="w-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold py-3 px-4 rounded-2xl shadow-md transition flex items-center justify-center gap-2"
+            >
+              <i data-lucide="phone-call" class="w-4 h-4"></i> Telepon Langsung
+            </a>
+          </div>
+
+          <form
+            onsubmit="kirimPengaduan(event)"
+            class="space-y-3 border-t border-slate-200 pt-4"
+          >
+            <div class="font-extrabold text-slate-800">
+              Formulir Pengaduan / Permintaan Bantuan (Tercatat Resmi):
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input
+                type="text"
+                id="adu-nama"
+                required
+                placeholder="Nama Lengkap Pelapor *"
+                class="border border-slate-300 rounded-xl px-3.5 py-2.5"
+              />
+              <input
+                type="text"
+                id="adu-wa"
+                required
+                placeholder="Nomor WhatsApp *"
+                class="border border-slate-300 rounded-xl px-3.5 py-2.5"
+              />
+            </div>
+            <select
+              id="adu-kategori"
+              class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 font-semibold text-slate-700"
+            >
+              <option value="Permintaan Bantuan Darurat">
+                Permintaan Bantuan Darurat
+              </option>
+              <option value="Keluhan Layanan TPU / Ambulans">
+                Keluhan Layanan TPU / Ambulans
+              </option>
+              <option value="Pertanyaan Administrasi & Biaya">
+                Pertanyaan Administrasi & Biaya
+              </option>
+            </select>
+            <textarea
+              id="adu-pesan"
+              required
+              rows="3"
+              placeholder="Tuliskan pertanyaan, keluhan, atau detail bantuan yang dibutuhkan..."
+              class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5"
+            ></textarea>
+            <button
+              type="submit"
+              class="w-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold py-3 rounded-xl shadow-md transition cursor-pointer"
+            >
+              Kirim & Simpan Tiket Pengaduan
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DIREKTORI LOKASI TPU, KREMATORIUM & RUMAH DUKA PEKANBARU -->
+    <div
+      id="modal-direktori-tpu"
+      class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[88vh]"
+      >
+        <div
+          class="gkm-header text-white px-6 py-4 flex justify-between items-center shrink-0"
+        >
+          <div>
+            <h3 class="font-bold text-base flex items-center gap-2">
+              <i data-lucide="map-pinned" class="w-5 h-5 text-amber-300"></i>
+              Direktori Lokasi TPU, Krematorium & Rumah Duka Pekanbaru
+            </h3>
+            <p class="text-[11px] text-teal-100 mt-0.5">
+              Klik salah satu lokasi di kiri untuk melihat peta interaktif &
+              rute navigasi
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="closeModal('modal-direktori-tpu')"
+            class="hover:bg-white/20 p-1.5 rounded-xl transition cursor-pointer"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="px-6 py-3 bg-slate-50 border-b border-slate-200 shrink-0">
+          <div class="relative">
+            <i
+              data-lucide="search"
+              class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"
+            ></i>
+            <input
+              type="text"
+              id="cari-direktori-tpu"
+              onkeyup="renderDirektoriTPU()"
+              placeholder="Filter nama TPU, kecamatan (misal: Rumbai, Tampan, Marpoyan Damai, Binawidya, Payung Sekaki)..."
+              class="w-full pl-10 pr-4 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:outline-teal-600"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 flex-1 overflow-hidden">
+          <div
+            id="list-direktori-tpu"
+            class="md:col-span-5 border-r border-slate-200 overflow-y-auto p-4 space-y-2.5 bg-slate-50/50 max-h-[38vh] md:max-h-none"
+          ></div>
+
+          <div
+            class="md:col-span-7 p-5 flex flex-col justify-between overflow-y-auto space-y-4 bg-white"
+          >
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  id="dir-tpu-agama"
+                  class="text-[10px] font-extrabold bg-teal-100 text-teal-800 px-2.5 py-0.5 rounded-full"
+                ></span>
+                <span
+                  id="dir-tpu-harga"
+                  class="text-sm font-extrabold text-teal-700"
+                ></span>
+              </div>
+              <h4
+                id="dir-tpu-nama"
+                class="text-base font-extrabold text-slate-900 leading-snug"
+              ></h4>
+              <p
+                id="dir-tpu-alamat"
+                class="text-xs text-slate-600 flex items-start gap-1.5"
+              ></p>
+            </div>
+
+            <div
+              class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 flex-1 min-h-[210px] flex flex-col"
+            >
+              <iframe
+                id="dir-tpu-iframe"
+                src=""
+                class="w-full flex-1 min-h-[210px] border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <a
+                id="dir-tpu-gmaps"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 border-2 border-teal-700 text-teal-800 hover:bg-teal-50 font-extrabold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-1.5"
+              >
+                <i data-lucide="navigation" class="w-4 h-4"></i> Buka Rute Maps
+              </a>
+              <button
+                type="button"
+                id="dir-tpu-pesan"
+                onclick=""
+                class="flex-1 bg-teal-700 hover:bg-teal-800 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <i data-lucide="calendar-check" class="w-4 h-4"></i> Pilih &
+                Pesan Kavling
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DETAIL LAYANAN & PETA LOKASI -->
+    <div
+      id="modal-detail"
+      class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200"
+      >
+        <div
+          class="gkm-header text-white px-6 py-4 flex justify-between items-center"
+        >
+          <h3 class="font-bold text-base flex items-center gap-2">
+            <i data-lucide="file-check-2" class="w-5 h-5 text-amber-300"></i>
+            Detail & Peta Lokasi Layanan
+          </h3>
+          <button
+            type="button"
+            onclick="closeModal('modal-detail')"
+            class="hover:bg-white/20 p-1.5 rounded-xl transition cursor-pointer"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="p-6 space-y-4 max-h-[85vh] overflow-y-auto">
+          <div>
+            <span
+              id="det-kategori"
+              class="text-[11px] font-extrabold bg-teal-100 text-teal-800 px-3 py-1 rounded-full"
+            ></span>
+            <h4
+              id="det-nama"
+              class="text-lg font-extrabold text-slate-900 mt-2 leading-snug"
+            ></h4>
+            <p
+              id="det-lokasi"
+              class="text-xs text-slate-600 flex items-start gap-1.5 mt-1.5 font-medium"
+            ></p>
+          </div>
+
+          <div
+            class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-xs"
+          >
+            <div
+              class="bg-slate-50 px-3.5 py-2 border-b border-slate-200 flex items-center justify-between text-[11px]"
+            >
+              <span class="font-bold text-slate-700 flex items-center gap-1.5">
+                <i data-lucide="map" class="w-3.5 h-3.5 text-teal-700"></i>
+                Peta Lokasi Layanan
+              </span>
+              <a
+                id="det-gmaps-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-extrabold text-teal-700 hover:text-teal-800 hover:underline flex items-center gap-1"
+              >
+                Buka Rute Google Maps
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </div>
+            <iframe
+              id="det-peta-iframe"
+              src=""
+              class="w-full h-44 border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+
+          <div
+            class="bg-gradient-to-r from-teal-50 to-emerald-50 p-4 rounded-2xl border border-teal-200/70 flex items-baseline justify-between"
+          >
+            <div class="flex items-baseline gap-2.5">
+              <span
+                id="det-harga"
+                class="text-2xl font-extrabold text-teal-800"
+              ></span>
+              <span
+                id="det-harga-coret"
+                class="text-xs text-slate-400 line-through"
+              ></span>
+            </div>
+            <span
+              class="text-[11px] font-bold text-teal-700 bg-white px-2.5 py-1 rounded-lg border border-teal-200"
+              >Biaya Resmi Transparan</span
+            >
+          </div>
+
+          <p
+            id="det-deskripsi"
+            class="text-xs text-slate-600 leading-relaxed"
+          ></p>
+
+          <div>
+            <label
+              for="det-variasi-select"
+              class="block text-xs font-extrabold text-slate-700 mb-1.5"
+            >
+              Pilih Paket / Variasi Layanan
+            </label>
+            <select
+              id="det-variasi-select"
+              onchange="variasiDipilih = this.value"
+              class="w-full border border-slate-300 bg-white rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 focus:outline-teal-600 cursor-pointer"
+            ></select>
+          </div>
+
+          <div>
+            <label
+              for="det-catatan"
+              class="block text-xs font-extrabold text-slate-700 mb-1.5"
+            >
+              Catatan Tambahan
+              <span class="font-normal text-slate-400">(Opsional)</span>
+            </label>
+            <input
+              type="text"
+              id="det-catatan"
+              placeholder="Contoh: Dekat blok keluarga atau perkiraan tiba"
+              class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-teal-600"
+            />
+          </div>
+
+          <div class="pt-1">
+            <button
+              type="button"
+              onclick="tambahKeKeranjang(true)"
+              class="w-full bg-teal-700 text-white font-extrabold py-3.5 rounded-xl text-xs hover:bg-teal-800 shadow-md transition cursor-pointer"
+            >
+              Pesan Layanan Ini
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL FORM PEMESANAN & METODE PEMBAYARAN -->
+    <div
+      id="modal-keranjang"
+      class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200"
+      >
+        <div
+          class="gkm-header text-white px-6 py-4 flex justify-between items-center"
+        >
+          <h3 class="font-bold text-base flex items-center gap-2">
+            <i data-lucide="clipboard-check" class="w-5 h-5 text-amber-300"></i>
+            Rincian Pemesanan & Metode Pembayaran
+          </h3>
+          <button
+            type="button"
+            onclick="closeModal('modal-keranjang')"
+            class="hover:bg-white/20 p-1.5 rounded-xl transition cursor-pointer"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div class="p-6 space-y-4 max-h-[84vh] overflow-y-auto">
+          <div id="list-keranjang" class="space-y-2.5"></div>
+
+          <label
+            class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex items-center justify-between cursor-pointer hover:bg-amber-100/60 transition"
+          >
+            <div class="text-xs">
+              <div
+                class="font-extrabold text-amber-950 flex items-center gap-1.5"
+              >
+                <i data-lucide="ticket" class="w-4 h-4 text-amber-600"></i>
+                Voucher Subsidi Sosial Pekanbaru
+              </div>
+              <div class="text-amber-800 mt-0.5">
+                Potongan Rp 150.000 untuk meringankan biaya kedukaan
+              </div>
+            </div>
+            <input
+              type="checkbox"
+              id="cek-subsidi"
+              onchange="renderKeranjang()"
+              class="w-5 h-5 accent-teal-700 rounded"
+            />
+          </label>
+
+          <div class="border-t border-slate-200 pt-4 space-y-3">
+            <div
+              class="text-xs font-extrabold uppercase tracking-wider text-teal-800"
+            >
+              Data Penanggung Jawab & Almarhum
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input
+                type="text"
+                id="chk-pemesan"
+                placeholder="Nama Penanggung Jawab / Keluarga *"
+                class="border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-teal-600"
+              />
+              <input
+                type="text"
+                id="chk-hp"
+                placeholder="Nomor WhatsApp Aktif *"
+                class="border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-teal-600"
+              />
+            </div>
+            <input
+              type="text"
+              id="chk-almarhum"
+              placeholder="Nama Lengkap Almarhum / Almarhumah *"
+              class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-teal-600"
+            />
+            <textarea
+              id="chk-alamat"
+              rows="2"
+              placeholder="Alamat Penjemputan / Rumah Duka / RS di Pekanbaru *"
+              class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-teal-600"
+            ></textarea>
+          </div>
+
+          <div class="border-t border-slate-200 pt-4 space-y-2.5">
+            <div
+              class="text-xs font-extrabold uppercase tracking-wider text-teal-800"
+            >
+              Pilih Metode Pembayaran
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <label
+                class="border-2 border-teal-700 bg-teal-50/70 rounded-xl p-2.5 cursor-pointer flex flex-col gap-1 transition met-card"
+                onclick="pilihMetodeCard(this)"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-teal-900">QRIS</span>
+                  <input
+                    type="radio"
+                    name="metode_bayar"
+                    value="QRIS"
+                    checked
+                    class="accent-teal-700"
+                  />
+                </div>
+                <span class="text-[10px] text-slate-500"
+                  >elvikrstnaa, Retail</span
+                >
+              </label>
+
+              <label
+                class="border border-slate-200 hover:border-teal-400 rounded-xl p-2.5 cursor-pointer flex flex-col gap-1 transition met-card"
+                onclick="pilihMetodeCard(this)"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-slate-800"
+                    >Virtual Account</span
+                  >
+                  <input
+                    type="radio"
+                    name="metode_bayar"
+                    value="Virtual Account (BRI / Mandiri / BNI / BSI)"
+                    class="accent-teal-700"
+                  />
+                </div>
+                <span class="text-[10px] text-slate-500"
+                  >Verifikasi Otomatis</span
+                >
+              </label>
+
+              <label
+                class="border border-slate-200 hover:border-teal-400 rounded-xl p-2.5 cursor-pointer flex flex-col gap-1 transition met-card"
+                onclick="pilihMetodeCard(this)"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-slate-800"
+                    >Transfer Bank</span
+                  >
+                  <input
+                    type="radio"
+                    name="metode_bayar"
+                    value="Transfer Bank Manual (BSI / BCA)"
+                    class="accent-teal-700"
+                  />
+                </div>
+                <span class="text-[10px] text-slate-500">BSI & BCA</span>
+              </label>
+
+              <label
+                class="border border-slate-200 hover:border-teal-400 rounded-xl p-2.5 cursor-pointer flex flex-col gap-1 transition met-card"
+                onclick="pilihMetodeCard(this)"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-slate-800">E-Wallet</span>
+                  <input
+                    type="radio"
+                    name="metode_bayar"
+                    value="E-Wallet (DANA / GoPay / OVO / ShopeePay)"
+                    class="accent-teal-700"
+                  />
+                </div>
+                <span class="text-[10px] text-slate-500">DANA, GoPay, OVO</span>
+              </label>
+
+              <label
+                class="border border-slate-200 hover:border-teal-400 rounded-xl p-2.5 cursor-pointer flex flex-col gap-1 transition met-card"
+                onclick="pilihMetodeCard(this)"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-slate-800"
+                    >Kartu Debit/Kredit</span
+                  >
+                  <input
+                    type="radio"
+                    name="metode_bayar"
+                    value="Kartu Debit / Kredit (Visa / Mastercard)"
+                    class="accent-teal-700"
+                  />
+                </div>
+                <span class="text-[10px] text-slate-500"
+                  >Visa, Mastercard, GPN</span
+                >
+              </label>
+
+              <label
+                class="border border-slate-200 hover:border-teal-400 rounded-xl p-2.5 cursor-pointer flex flex-col gap-1 transition met-card"
+                onclick="pilihMetodeCard(this)"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-slate-800"
+                    >Gerai Retail</span
+                  >
+                  <input
+                    type="radio"
+                    name="metode_bayar"
+                    value="Gerai Retail (Indomaret / Alfamart)"
+                    class="accent-teal-700"
+                  />
+                </div>
+                <span class="text-[10px] text-slate-500"
+                  >Indomaret / Alfamart</span
+                >
+              </label>
+
+              <label
+                class="border border-slate-200 hover:border-teal-400 rounded-xl p-2.5 cursor-pointer flex flex-col gap-1 transition met-card"
+                onclick="pilihMetodeCard(this)"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-slate-800"
+                    >Angsuran Duka</span
+                  >
+                  <input
+                    type="radio"
+                    name="metode_bayar"
+                    value="Angsuran Kedukaan 0% (DP 30%)"
+                    class="accent-teal-700"
+                  />
+                </div>
+                <span class="text-[10px] text-slate-500"
+                  >Cicilan 0% Keluarga</span
+                >
+              </label>
+
+              <label
+                class="border border-slate-200 hover:border-teal-400 rounded-xl p-2.5 cursor-pointer flex flex-col gap-1 transition met-card"
+                onclick="pilihMetodeCard(this)"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-slate-800">Bayar Tunai</span>
+                  <input
+                    type="radio"
+                    name="metode_bayar"
+                    value="Tunai di Tempat (COD)"
+                    class="accent-teal-700"
+                  />
+                </div>
+                <span class="text-[10px] text-slate-500"
+                  >Bayar ke Petugas / TPU</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <div
+            class="bg-slate-100 p-4 rounded-2xl flex flex-wrap justify-between items-center gap-3"
+          >
+            <div>
+              <div class="text-xs text-slate-500 font-medium">
+                Total Pembayaran
+              </div>
+              <div
+                id="total-bayar"
+                class="text-2xl font-extrabold text-teal-800"
+              >
+                Rp 0
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="prosesCheckout()"
+              class="bg-teal-700 hover:bg-teal-800 text-white font-extrabold px-6 py-3.5 rounded-xl text-xs shadow-md transition flex items-center gap-2 cursor-pointer"
+            >
+              <i data-lucide="check-circle" class="w-4 h-4"></i> Konfirmasi
+              Pesanan
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL INSTRUKSI PEMBAYARAN & RINGKASAN PESANAN BARU -->
+    <div
+      id="modal-qris"
+      class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-lg w-full p-5 text-center space-y-3 shadow-2xl max-h-[92vh] overflow-y-auto"
+      >
+        <div
+          class="w-11 h-11 bg-amber-100 text-amber-700 rounded-2xl flex items-center justify-center mx-auto"
+        >
+          <i data-lucide="clock" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">
+            Menunggu Pembayaran Dana Masuk
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Kode Booking:
+            <span
+              id="qris-kode"
+              class="font-mono font-extrabold text-teal-700 bg-teal-50 px-2 py-0.5 rounded"
+            ></span>
+          </p>
+        </div>
+
+        <div
+          id="ringkasan-pesanan-terakhir"
+          class="text-left rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5 space-y-2.5 text-xs"
+        ></div>
+
+        <div
+          id="instruksi-pembayaran-box"
+          class="border-2 border-dashed border-teal-300 rounded-2xl p-3.5 bg-teal-50/40 space-y-2"
+        ></div>
+
+        <p class="text-[11px] text-slate-500 leading-snug">
+          Klik <strong>Konfirmasi Sekarang</strong> untuk memverifikasi dana
+          masuk dan langsung melihat status pesanan pada halaman
+          <strong>Pesanan Saya</strong>.
+        </p>
+
+        <div class="space-y-2 pt-0.5">
+          <button
+            type="button"
+            onclick="
+              tandaiDanaMasuk(kodeBookingTerakhir, totalTagihanTerakhirText)
+            "
+            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <i data-lucide="badge-check" class="w-4 h-4"></i> Konfirmasi
+            Sekarang
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onclick="
+                closeModal('modal-qris');
+                bukaPesananSaya('Semua');
+              "
+              class="w-full border-2 border-teal-700 text-teal-800 hover:bg-teal-50 font-extrabold py-2.5 rounded-xl text-xs transition cursor-pointer"
+            >
+              Pesanan Saya
+            </button>
+            <button
+              type="button"
+              onclick="closeModal('modal-qris')"
+              class="w-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold py-2.5 rounded-xl text-xs transition cursor-pointer"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL PESANAN SAYA -->
+    <div
+      id="modal-pesanan-saya"
+      class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-3 sm:p-4"
+    >
+      <div
+        class="bg-[#f5f5f5] rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[92vh]"
+      >
+        <div
+          class="bg-white px-4 py-3.5 flex items-center justify-between border-b border-slate-200 shrink-0"
+        >
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              onclick="closeModal('modal-pesanan-saya')"
+              class="text-orange-600 hover:bg-orange-50 p-1.5 rounded-full transition cursor-pointer"
+              title="Kembali"
+            >
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              Pesanan Saya
+            </h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="toggleCariPesananSaya()"
+              class="text-orange-600 hover:bg-orange-50 p-2 rounded-full transition cursor-pointer"
+              title="Cari Pesanan"
+            >
+              <i data-lucide="search" class="w-5 h-5"></i>
+            </button>
+            <button
+              type="button"
+              onclick="
+                closeModal('modal-pesanan-saya');
+                openModal('modal-bantuan');
+              "
+              class="relative text-orange-600 hover:bg-orange-50 p-2 rounded-full transition cursor-pointer"
+              title="Pusat Bantuan & Aduan"
+            >
+              <i data-lucide="message-circle-more" class="w-5 h-5"></i>
+              <span
+                id="badge-aduan-shopee"
+                class="absolute top-0.5 right-0.5 bg-orange-600 text-white text-[9px] font-extrabold min-w-[16px] h-[16px] px-1 rounded-full flex items-center justify-center"
+                >0</span
+              >
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="bar-cari-pesanan-saya"
+          class="hidden bg-white px-4 py-2 border-b border-slate-200 shrink-0"
+        >
+          <input
+            type="text"
+            id="input-cari-pesanan-saya"
+            onkeyup="renderPesananSaya()"
+            placeholder="Cari kode booking, nama almarhum, atau layanan..."
+            class="w-full bg-slate-100 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:outline-orange-500"
+          />
+        </div>
+
+        <div
+          class="bg-white border-b border-slate-200 flex items-center overflow-x-auto text-xs font-semibold shrink-0"
+          id="tabs-pesanan-saya"
+        >
+          <button
+            type="button"
+            onclick="pilihTabPesananSaya('Semua')"
+            data-tab="Semua"
+            class="tab-ps flex-1 py-3 px-3 whitespace-nowrap border-b-2 border-transparent text-slate-600 hover:text-orange-600 transition cursor-pointer"
+          >
+            Semua
+          </button>
+          <button
+            type="button"
+            onclick="pilihTabPesananSaya('Belum Bayar')"
+            data-tab="Belum Bayar"
+            class="tab-ps flex-1 py-3 px-3 whitespace-nowrap border-b-2 border-transparent text-slate-600 hover:text-orange-600 transition cursor-pointer"
+          >
+            Belum Bayar
+          </button>
+          <button
+            type="button"
+            onclick="pilihTabPesananSaya('Dikemas')"
+            data-tab="Dikemas"
+            class="tab-ps flex-1 py-3 px-3 whitespace-nowrap border-b-2 border-transparent text-slate-600 hover:text-orange-600 transition cursor-pointer"
+          >
+            Diproses
+          </button>
+          <button
+            type="button"
+            onclick="pilihTabPesananSaya('Driver')"
+            data-tab="Driver"
+            class="tab-ps flex-1 py-3 px-3 whitespace-nowrap border-b-2 border-orange-600 text-orange-600 font-extrabold transition cursor-pointer"
+          >
+            Dalam Perjalanan
+          </button>
+          <button
+            type="button"
+            onclick="pilihTabPesananSaya('Selesai')"
+            data-tab="Selesai"
+            class="tab-ps flex-1 py-3 px-3 whitespace-nowrap border-b-2 border-transparent text-slate-600 hover:text-orange-600 transition cursor-pointer"
+          >
+            Selesai
+          </button>
+        </div>
+
+        <div
+          id="isi-pesanan-saya"
+          class="p-3 sm:p-4 space-y-3 overflow-y-auto flex-1 text-xs"
+        ></div>
+      </div>
+    </div>
+
+    <!-- MODAL LACAK PESANAN / ARMADA -->
+    <div
+      id="modal-lacak-pesanan"
+      class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200"
+      >
+        <div
+          class="gkm-header text-white px-5 py-4 flex justify-between items-center"
+        >
+          <h3 class="font-bold text-sm flex items-center gap-2">
+            <i data-lucide="navigation" class="w-4 h-4 text-amber-300"></i>
+            Status Pesanan & Progres Perjalanan
+          </h3>
+          <button
+            type="button"
+            onclick="closeModal('modal-lacak-pesanan')"
+            class="hover:bg-white/20 p-1.5 rounded-xl transition cursor-pointer"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="isi-lacak-pesanan" class="p-5 space-y-4 text-xs"></div>
+      </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI PENYELESAIAN PESANAN -->
+    <div
+      id="modal-konfirmasi-selesai"
+      class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-slate-200 p-5 space-y-4 text-xs"
+      >
+        <div class="space-y-1.5">
+          <h3 class="text-base font-extrabold text-slate-900">
+            Konfirmasi penyelesaian pesanan?
+          </h3>
+          <p class="text-slate-600 leading-relaxed">
+            Apakah layanan sudah selesai dan Anda ingin menutup pesanan ini?
+          </p>
+          <p
+            id="info-kode-selesai"
+            class="font-mono text-[11px] font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg inline-block"
+          ></p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button
+            type="button"
+            onclick="closeModal('modal-konfirmasi-selesai')"
+            class="border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold px-4 py-2.5 rounded-xl transition cursor-pointer"
+          >
+            Belum, kembali
+          </button>
+          <button
+            type="button"
+            id="btn-konfirmasi-selesai-ya"
+            class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer"
+          >
+            Ya, pesanan selesai
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL PORTAL MITRA -->
+    <div
+      id="modal-mitra"
+      class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[90vh]"
+      >
+        <div
+          class="gkm-header text-white px-6 py-4 flex justify-between items-center shrink-0"
+        >
+          <h3 class="font-bold text-base flex items-center gap-2">
+            <i data-lucide="shield-lock" class="w-5 h-5 text-amber-300"></i>
+            <span id="judul-modal-mitra">Login Admin / Mitra TPU</span>
+          </h3>
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              id="btn-logout-mitra"
+              onclick="logoutMitra()"
+              class="hidden text-[11px] bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg font-bold transition cursor-pointer"
+            >
+              Keluar
+            </button>
+            <button
+              type="button"
+              onclick="closeModal('modal-mitra')"
+              class="hover:bg-white/20 p-1.5 rounded-xl transition cursor-pointer"
+            >
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- VIEW 1: LOGIN ADMIN / MITRA -->
+        <form
+          id="form-login-mitra"
+          onsubmit="prosesLoginMitra(event)"
+          class="p-6 space-y-3.5 text-xs overflow-y-auto"
+        >
+          <div
+            class="bg-teal-50 border border-teal-200 rounded-2xl p-3 text-teal-900 leading-relaxed"
+          >
+            Akses khusus <strong>Admin / Mitra TPU</strong> untuk menambah,
+            mengedit, atau menghapus data layanan dan lokasi pemakaman.
+          </div>
+          <div>
+            <label class="font-extrabold text-slate-700 block mb-1"
+              >Username / Kode Mitra *</label
+            >
+            <input
+              type="text"
+              id="login-mitra-user"
+              required
+              placeholder="Contoh: admin"
+              class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-teal-600"
+            />
+          </div>
+          <div>
+            <label class="font-extrabold text-slate-700 block mb-1"
+              >Password *</label
+            >
+            <input
+              type="password"
+              id="login-mitra-pass"
+              required
+              placeholder="Masukkan password admin/mitra"
+              class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-teal-600"
+            />
+          </div>
+          <p id="login-mitra-error" class="hidden text-rose-600 font-bold"></p>
+          <button
+            type="submit"
+            class="w-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold py-3 rounded-xl shadow-md transition cursor-pointer"
+          >
+            Masuk ke Portal Mitra
+          </button>
+        </form>
+
+        <!-- VIEW 2: PANEL MITRA SETELAH LOGIN -->
+        <div
+          id="panel-mitra-terverifikasi"
+          class="hidden flex-1 overflow-y-auto p-5 sm:p-6 space-y-4 text-xs"
+        >
+          <div
+            class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2 text-emerald-900"
+          >
+            <span>Masuk sebagai: <strong id="label-user-mitra">-</strong></span>
+            <span
+              class="text-[10px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-full"
+              >SESI AKTIF</span
+            >
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-2xl">
+            <button
+              type="button"
+              id="tab-mitra-form"
+              onclick="pilihTabPortalMitra('form')"
+              class="py-2 px-3 rounded-xl font-extrabold bg-white text-teal-800 shadow-2xs transition cursor-pointer"
+            >
+              <span id="label-tab-form-mitra">Tambah Layanan</span>
+            </button>
+            <button
+              type="button"
+              id="tab-mitra-daftar"
+              onclick="pilihTabPortalMitra('daftar')"
+              class="py-2 px-3 rounded-xl font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center justify-center gap-1.5"
+            >
+              <span>Daftar Layanan</span>
+              <span
+                id="badge-jumlah-layanan-mitra"
+                class="bg-teal-100 text-teal-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full"
+                >0</span
+              >
+            </button>
+          </div>
+
+          <div
+            id="notifikasi-mitra"
+            class="hidden rounded-xl px-3.5 py-2.5 text-xs font-semibold leading-relaxed"
+          ></div>
+
+          <!-- SUB-TAB A: FORM TAMBAH / EDIT LAYANAN -->
+          <form
+            id="form-tambah-mitra"
+            novalidate
+            onsubmit="simpanLayananBaru(event)"
+            class="space-y-3.5"
+          >
+            <input type="hidden" id="mtr-edit-id" value="" />
+
+            <div
+              id="banner-mode-edit"
+              class="hidden items-center justify-between bg-amber-50 border border-amber-200 text-amber-950 rounded-xl px-3.5 py-2"
+            >
+              <span>Mode Edit Layanan sedang aktif.</span>
+              <button
+                type="button"
+                onclick="batalModeEditMitra()"
+                class="text-[11px] font-extrabold underline hover:text-amber-800 cursor-pointer"
+              >
+                Batal Edit
+              </button>
+            </div>
+
+            <div>
+              <label class="font-extrabold text-slate-700 block mb-1"
+                >Nama Layanan / Paket Makam *</label
+              >
+              <input
+                type="text"
+                id="mtr-nama"
+                placeholder="Contoh: Kavling Makam Blok C - TPU Tampan"
+                class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-teal-600"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="font-extrabold text-slate-700 block mb-1"
+                  >Kategori *</label
+                >
+                <select
+                  id="mtr-kategori"
+                  onchange="perbaruiInfoKategoriMitra()"
+                  class="w-full border border-slate-300 bg-white rounded-xl px-3 py-2.5 font-semibold text-slate-800 focus:outline-teal-600 cursor-pointer"
+                >
+                  <option value="">-- Pilih Kategori --</option>
+                  <option value="Lahan Makam">Lahan Makam / TPU</option>
+                  <option value="Ambulans">Ambulans</option>
+                  <option value="Paket Kedukaan">Paket Kedukaan</option>
+                  <option value="Bunga Duka">Bunga Duka</option>
+                </select>
+                <p
+                  id="info-kategori-mitra"
+                  class="text-[11px] text-slate-500 mt-1"
+                >
+                  Kategori <strong>Lahan Makam / TPU</strong> juga muncul di
+                  Direktori TPU.
+                </p>
+              </div>
+              <div>
+                <label class="font-extrabold text-slate-700 block mb-1"
+                  >Biaya Resmi (Rp) *</label
+                >
+                <input
+                  type="number"
+                  id="mtr-harga"
+                  min="0"
+                  step="1000"
+                  placeholder="1500000"
+                  class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-teal-600"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="font-extrabold text-slate-700 block mb-1"
+                  >Lokasi TPU / Kecamatan *</label
+                >
+                <input
+                  type="text"
+                  id="mtr-lokasi"
+                  placeholder="Contoh: Jl. Uka, Simpang Baru, Kec. Tampan, Pekanbaru"
+                  class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-teal-600"
+                />
+              </div>
+              <div>
+                <label class="font-extrabold text-slate-700 block mb-1"
+                  >Peruntukan Keyakinan</label
+                >
+                <select
+                  id="mtr-agama"
+                  class="w-full border border-slate-300 bg-white rounded-xl px-3 py-2.5 font-semibold text-slate-800 focus:outline-teal-600 cursor-pointer"
+                >
+                  <option value="Umum">Umum</option>
+                  <option value="Semua Agama">Semua Agama</option>
+                  <option value="Islam">Islam</option>
+                  <option value="Kristen / Katolik">Kristen / Katolik</option>
+                  <option value="Buddha / Konghucu">Buddha / Konghucu</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="font-extrabold text-slate-700 block mb-1"
+                >Deskripsi Singkat</label
+              >
+              <textarea
+                id="mtr-deskripsi"
+                rows="2"
+                placeholder="Keterangan fasilitas yang didapatkan keluarga..."
+                class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-teal-600"
+              ></textarea>
+            </div>
+
+            <div class="flex items-center gap-2.5 pt-2">
+              <button
+                type="button"
+                onclick="batalTambahLayanan()"
+                class="flex-1 border-2 border-slate-300 hover:bg-slate-50 text-slate-700 font-extrabold py-3 rounded-xl transition cursor-pointer"
+              >
+                Batal
+              </button>
+              <button
+                type="submit"
+                id="btn-submit-mitra"
+                class="flex-[2] bg-teal-700 hover:bg-teal-800 text-white font-extrabold py-3 rounded-xl shadow-md transition cursor-pointer"
+              >
+                Simpan Layanan
+              </button>
+            </div>
+          </form>
+
+          <!-- SUB-TAB B: DAFTAR LAYANAN TERKELOLA -->
+          <div id="view-daftar-mitra" class="hidden space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                type="text"
+                id="cari-layanan-mitra"
+                onkeyup="renderDaftarLayananMitra()"
+                placeholder="Cari nama layanan atau lokasi..."
+                class="flex-1 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:outline-teal-600"
+              />
+              <select
+                id="filter-kategori-mitra"
+                onchange="renderDaftarLayananMitra()"
+                class="border border-slate-300 bg-white rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-teal-600 cursor-pointer"
+              >
+                <option value="Semua">Semua Kategori</option>
+                <option value="Lahan Makam">Lahan Makam / TPU</option>
+                <option value="Ambulans">Ambulans</option>
+                <option value="Paket Kedukaan">Paket Kedukaan</option>
+                <option value="Bunga Duka">Bunga Duka</option>
+              </select>
+            </div>
+
+            <div
+              id="list-layanan-mitra"
+              class="space-y-2.5 max-h-[44vh] overflow-y-auto pr-1"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCRIPT UTAMA -->
+    <script>
+      const variasiTPUUmum = [
+        "Kavling Makam + Jasa Gali (Umum)",
+        "Paket Pemakaman Islam (Liang Lahat + Papan & Nisan)",
+        "Paket Pemakaman Kristen / Katolik (Kavling Peti + Salib/Nisan)",
+        "Paket Pemakaman Buddha / Konghucu (Kavling + Altar & Nisan)",
+        "Paket Pemakaman Hindu (Kavling + Upacara/Nisan)",
+        "Kavling Keluarga + Perapihan & Rumput",
+      ];
+
+      const dataDefaultLayanan = [
+        {
+          id: 101,
+          nama: "TPU Payung Sekaki",
+          kategori: "Lahan Makam",
+          agama: "Umum",
+          harga: 1250000,
+          harga_coret: 1500000,
+          lokasi:
+            "Jl. Pemuda / Labuh Baru Barat, Kec. Payung Sekaki, Pekanbaru",
+          estimasi: "Siaga 24 Jam",
+          rating: "4.9",
+          terjual: 142,
+          variasi: variasiTPUUmum,
+          deskripsi:
+            "Tempat Pemakaman Umum (TPU) resmi wilayah Payung Sekaki, mencakup pengurusan izin kavling dan penggalian liang lahat.",
+        },
+        {
+          id: 102,
+          nama: "TPU Tampan",
+          kategori: "Lahan Makam",
+          agama: "Umum",
+          harga: 1300000,
+          harga_coret: 1550000,
+          lokasi: "Jl. Uka / Simpang Baru, Kec. Tampan (Binawidya), Pekanbaru",
+          estimasi: "Siaga 24 Jam",
+          rating: "4.9",
+          terjual: 189,
+          variasi: variasiTPUUmum,
+          deskripsi:
+            "TPU resmi wilayah Tampan / Binawidya dengan akses mudah, sudah termasuk jasa gali tutup liang lahat.",
+        },
+        {
+          id: 103,
+          nama: "TPU Umban Sari (Rumbai)",
+          kategori: "Lahan Makam",
+          agama: "Umum",
+          harga: 1200000,
+          lokasi: "Jl. Umban Sari, Kec. Rumbai, Pekanbaru",
+          estimasi: "Siaga 24 Jam",
+          rating: "4.8",
+          terjual: 96,
+          variasi: variasiTPUUmum,
+          deskripsi:
+            "Tempat Pemakaman Umum wilayah Rumbai, termasuk penyiapan liang lahat dan perlengkapan pemakaman.",
+        },
+        {
+          id: 104,
+          nama: "TPU Palas",
+          kategori: "Lahan Makam",
+          agama: "Umum",
+          harga: 1500000,
+          harga_coret: 1750000,
+          lokasi: "Kel. Palas, Kec. Rumbai, Pekanbaru",
+          estimasi: "Siaga 24 Jam",
+          rating: "4.9",
+          terjual: 115,
+          variasi: variasiTPUUmum,
+          deskripsi:
+            "Lahan pemakaman umum di kawasan Palas Rumbai dengan layanan penggalian dan penyiapan liang lahat.",
+        },
+        {
+          id: 105,
+          nama: "TPU Lokomotif (Lima Puluh)",
+          kategori: "Lahan Makam",
+          agama: "Umum",
+          harga: 1250000,
+          lokasi: "Jl. Lokomotif, Kec. Lima Puluh, Pekanbaru",
+          estimasi: "Siaga 24 Jam",
+          rating: "4.8",
+          terjual: 84,
+          variasi: variasiTPUUmum,
+          deskripsi:
+            "TPU strategis di pusat kota Pekanbaru wilayah Kecamatan Lima Puluh.",
+        },
+        {
+          id: 106,
+          nama: "TPU Kuini (Sukajadi / Marpoyan Damai)",
+          kategori: "Lahan Makam",
+          agama: "Umum",
+          harga: 1350000,
+          lokasi: "Jl. Kuini, Kec. Sukajadi / Marpoyan Damai, Pekanbaru",
+          estimasi: "Siaga 24 Jam",
+          rating: "4.8",
+          terjual: 110,
+          variasi: variasiTPUUmum,
+          deskripsi:
+            "Layanan penyediaan petak makam dan penggalian di kawasan Jl. Kuini Pekanbaru.",
+        },
+        {
+          id: 107,
+          nama: "TPU Sekuntum Flamboyan (Tenayan Raya)",
+          kategori: "Lahan Makam",
+          agama: "Umum",
+          harga: 1200000,
+          lokasi: "Jl. Sekuntum / Flamboyan, Kec. Tenayan Raya, Pekanbaru",
+          estimasi: "Siaga 24 Jam",
+          rating: "4.8",
+          terjual: 73,
+          variasi: variasiTPUUmum,
+          deskripsi:
+            "TPU wilayah Tenayan Raya dengan penyediaan lahan makam dan jasa gali liang lahat.",
+        },
+        {
+          id: 108,
+          nama: "TPU Lembah Sari (Rumbai Timur)",
+          kategori: "Lahan Makam",
+          agama: "Umum",
+          harga: 1150000,
+          lokasi: "Kel. Lembah Sari, Kec. Rumbai Timur, Pekanbaru",
+          estimasi: "Siaga 24 Jam",
+          rating: "4.7",
+          terjual: 64,
+          variasi: variasiTPUUmum,
+          deskripsi:
+            "Lahan pemakaman umum resmi kawasan Rumbai Timur beserta tenaga gali kubur siap siaga.",
+        },
+        {
+          id: 109,
+          nama: "TPU Alam Indah (Tenayan Raya)",
+          kategori: "Lahan Makam",
+          agama: "Umum",
+          harga: 1200000,
+          lokasi: "Kawasan Alam Indah, Kec. Tenayan Raya, Pekanbaru",
+          estimasi: "Siaga 24 Jam",
+          rating: "4.8",
+          terjual: 58,
+          variasi: variasiTPUUmum,
+          deskripsi:
+            "Penyediaan lahan makam dan jasa pemakaman lengkap di area Tenayan Raya.",
+        },
+        {
+          id: 110,
+          nama: "TPU Kertama (Marpoyan Damai)",
+          kategori: "Lahan Makam",
+          agama: "Umum",
+          harga: 1350000,
+          lokasi: "Jl. Kertama, Kel. Maharatu, Kec. Marpoyan Damai, Pekanbaru",
+          estimasi: "Siaga 24 Jam",
+          rating: "4.9",
+          terjual: 129,
+          variasi: variasiTPUUmum,
+          deskripsi:
+            "TPU yang mudah dijangkau dari kawasan Marpoyan Damai, Bandara SSK II, dan Bukit Raya.",
+        },
+        {
+          id: 111,
+          nama: "Pemakaman & Krematorium Yayasan Sosial Panca Bhakti Abadi (YSPBA)",
+          kategori: "Lahan Makam",
+          agama: "Buddha / Konghucu",
+          harga: 3500000,
+          harga_coret: 4000000,
+          lokasi: "Jl. Tanjung Datuk / Rumbai, Pekanbaru",
+          estimasi: "Siaga 24 Jam",
+          rating: "4.9",
+          terjual: 92,
+          variasi: [
+            "Layanan Kremasi + Guci Abu",
+            "Ruang Persemayaman + Kremasi",
+            "Kavling Pemakaman YSPBA",
+          ],
+          deskripsi:
+            "Fasilitas rumah duka, ruang persemayaman, krematorium, dan pemakaman terpadu untuk umat Buddha & Konghucu di Pekanbaru.",
+        },
+        {
+          id: 112,
+          nama: "Pemakaman & Krematorium Himpunan Bersatu Teguh (HBT)",
+          kategori: "Lahan Makam",
+          agama: "Buddha / Konghucu",
+          harga: 3500000,
+          harga_coret: 3900000,
+          lokasi: "Jl. Pemuda / Tampan & Rumbai, Pekanbaru",
+          estimasi: "Siaga 24 Jam",
+          rating: "4.9",
+          terjual: 105,
+          variasi: [
+            "Layanan Kremasi + Guci Abu",
+            "Paket Persemayaman Rumah Duka HBT",
+            "Kavling Makam HBT",
+          ],
+          deskripsi:
+            "Layanan persemayaman rumah duka, upacara penghormatan terakhir, krematorium, dan lahan pemakaman HBT Pekanbaru.",
+        },
+        {
+          id: 201,
+          nama: "Ambulans Jenazah Siaga 24 Jam Dalam Kota Pekanbaru",
+          kategori: "Ambulans",
+          agama: "Semua Agama",
+          harga: 350000,
+          harga_coret: 450000,
+          lokasi: "Seluruh 12 Kecamatan Kota Pekanbaru",
+          estimasi: "Tiba < 20 Menit",
+          rating: "5.0",
+          terjual: 312,
+          variasi: [
+            "Penjemputan RS ke Rumah Duka",
+            "Rumah Duka ke TPU / Krematorium",
+            "Antar Jemput Lengkap (PP)",
+          ],
+          deskripsi:
+            "Armada ambulans jenazah steril dilengkapi keranda stainless / ruang peti jenazah serta pengemudi berpengalaman.",
+        },
+        {
+          id: 202,
+          nama: "Paket Pemulasaraan & Pemakaman Muslim Lengkap",
+          kategori: "Paket Kedukaan",
+          agama: "Islam",
+          harga: 1850000,
+          harga_coret: 2200000,
+          lokasi: "Kota Pekanbaru (Semua Kecamatan)",
+          estimasi: "Siaga 24 Jam",
+          rating: "4.9",
+          terjual: 215,
+          variasi: [
+            "Paket Standar (Kafan + Memandikan)",
+            "Paket Lengkap (+ Papan Lahat, Nisan & Bunga)",
+          ],
+          deskripsi:
+            "Pendampingan fardhu kifayah lengkap: petugas pemandi jenazah (ikhwan/akhwat), kain kafan lengkap, kapur barus, papan lahat, dan batu nisan.",
+        },
+        {
+          id: 203,
+          nama: "Paket Kedukaan & Peti Jenazah Kristen / Katolik",
+          kategori: "Paket Kedukaan",
+          agama: "Kristen / Katolik",
+          harga: 3250000,
+          harga_coret: 3800000,
+          lokasi: "Kota Pekanbaru & Sekitarnya",
+          estimasi: "Siaga 24 Jam",
+          rating: "4.9",
+          terjual: 134,
+          variasi: [
+            "Peti Standar + Rias Jenazah",
+            "Peti Ukiran + Dekorasi Bunga & Salib",
+          ],
+          deskripsi:
+            "Mencakup perawatan dan rias jenazah, peti jenazah berkualitas, perlengkapan ibadah penghiburan, serta karangan bunga salib.",
+        },
+      ];
+
+      const AKUN_MITRA_DEMO = [
+        { user: "admin", pass: "admin", nama: "Admin Gokematian PKU" },
+        {
+          user: "mitra.tpu",
+          pass: "tpu123",
+          nama: "Mitra Admin TPU Pekanbaru",
+        },
+      ];
+
+      let semuaLayanan = [...dataDefaultLayanan];
+      let keranjang = [];
+      let kategoriAktif = "Semua";
+      let layananDipilih = null;
+      let variasiDipilih = "";
+      let tpuDipilihId = null;
+      let kodeBookingTerakhir = "";
+      let totalTagihanTerakhirText = "";
+      let pesananTerakhirDetail = null;
+      let daftarPesananLokal = [];
+      let tabPesananSayaAktif = "Driver";
+      let kodePesananAkanDiselesaikan = "";
+      let tabPortalMitraAktif = "form";
+
+      function escapeHtml(teks) {
+        return String(teks ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getMitraHeaders() {
+        const sesi = JSON.parse(
+          sessionStorage.getItem("sesi_mitra_gokem") || "null",
+        );
+        return {
+          "Content-Type": "application/json",
+          "x-mitra-user": sesi?.user || "",
+          "x-mitra-role": sesi?.user ? "admin" : "",
+        };
+      }
+
+      const temaKategori = {
+        Ambulans: {
+          bg: "from-teal-600 to-cyan-700",
+          ikon: "ambulance",
+          btn: "bg-teal-700 hover:bg-teal-800 text-white",
+        },
+        "Lahan Makam": {
+          bg: "from-emerald-700 to-teal-900",
+          ikon: "map-pinned",
+          btn: "bg-emerald-700 hover:bg-emerald-800 text-white",
+        },
+        "Paket Kedukaan": {
+          bg: "from-amber-600 to-orange-700",
+          ikon: "package-check",
+          btn: "bg-amber-600 hover:bg-amber-700 text-white",
+        },
+        "Bunga Duka": {
+          bg: "from-rose-600 to-teal-800",
+          ikon: "flower-2",
+          btn: "bg-rose-600 hover:bg-rose-700 text-white",
+        },
+      };
+
+      function dapatkanTemaKartu(item) {
+        if (item.kategori === "Ambulans") {
+          return {
+            bg: "from-teal-600 to-cyan-700",
+            ikon: "ambulance",
+            btn: "bg-teal-700 hover:bg-teal-800 text-white",
+          };
+        }
+        if (item.kategori === "Paket Kedukaan") {
+          const agamaTeks = String(item.agama || "");
+          if (agamaTeks.includes("Islam")) {
+            return {
+              bg: "from-emerald-700 to-green-900",
+              ikon: "package-check",
+              btn: "bg-emerald-700 hover:bg-emerald-800 text-white",
+            };
+          }
+          if (agamaTeks.includes("Kristen")) {
+            return {
+              bg: "from-amber-600 to-orange-700",
+              ikon: "package-check",
+              btn: "bg-amber-600 hover:bg-amber-700 text-white",
+            };
+          }
+          if (agamaTeks.includes("Buddha")) {
+            return {
+              bg: "from-purple-700 to-indigo-800",
+              ikon: "package-check",
+              btn: "bg-purple-700 hover:bg-purple-800 text-white",
+            };
+          }
+          if (agamaTeks.includes("Hindu")) {
+            return {
+              bg: "from-rose-700 to-amber-800",
+              ikon: "package-check",
+              btn: "bg-rose-700 hover:bg-rose-800 text-white",
+            };
+          }
+          return {
+            bg: "from-orange-600 to-amber-700",
+            ikon: "package-check",
+            btn: "bg-orange-600 hover:bg-orange-700 text-white",
+          };
+        }
+        return (
+          temaKategori[item.kategori] || {
+            bg: "from-teal-700 to-emerald-800",
+            ikon: "heart-handshake",
+            btn: "bg-teal-700 hover:bg-teal-800 text-white",
+          }
+        );
+      }
+
+      function ringkasLokasiKartu(lokasiRaw) {
+        const teks = String(lokasiRaw || "").trim();
+        if (!teks) return "Kota Pekanbaru";
+        const lower = teks.toLowerCase();
+        if (lower.includes("seluruh 12 kecamatan")) {
+          return "Seluruh 12 Kec. Pekanbaru";
+        }
+        if (lower.includes("sekitarnya")) {
+          return "Pekanbaru & Sekitarnya";
+        }
+        if (lower.includes("semua kecamatan")) {
+          return "Kota Pekanbaru";
+        }
+        return teks.length > 26 ? teks.slice(0, 24).trim() + "…" : teks;
+      }
+
+      const dataPanduanAgama = {
+        Islam: {
+          judul: "Tahapan Mengurus Jenazah & Pemakaman Islam",
+          langkah: [
+            "<strong>Memandikan Jenazah:</strong> Dilakukan oleh keluarga/petugas sesama jenis menggunakan air suci, sabun, dan kapur barus.",
+            "<strong>Mengkafani:</strong> Menggunakan kain kafan putih bersih (3 lapis untuk laki-laki, 5 lapis untuk perempuan).",
+            "<strong>Menyolatkan Jenazah:</strong> Dilaksanakan secara berjamaah dengan 4 takbir sebelum diberangkatkan ke pemakaman.",
+            "<strong>Menguburkan:</strong> Dimakamkan di TPU (seperti TPU Payung Sekaki atau TPU Tampan) dengan posisi jenazah menghadap kiblat.",
+          ],
+        },
+        Kristen: {
+          judul: "Tahapan Pemulasaraan & Ibadah Pemakaman Kristen / Katolik",
+          langkah: [
+            "<strong>Perawatan & Rias Jenazah:</strong> Pembersihan jenazah dan mengenakan pakaian terbaik sebelum diletakkan ke dalam peti jenazah.",
+            "<strong>Ibadah Penghiburan / Misa Requiem:</strong> Ibadah keluarga di rumah duka atau gereja dipimpin oleh Pendeta atau Romo.",
+            "<strong>Ibadah Pelepasan:</strong> Doa pemberangkatan peti jenazah menuju lokasi pemakaman.",
+            "<strong>Pemakaman & Tabur Bunga:</strong> Prosesi penurunan peti ke liang lahat (seperti TPU Palas Rumbai) diakhiri doa berkat.",
+          ],
+        },
+        Buddha: {
+          judul: "Tahapan Persemayaman & Kremasi / Pemakaman Buddha & Konghucu",
+          langkah: [
+            "<strong>Persemayaman di Rumah Duka:</strong> Jenazah disemayamkan di rumah duka (seperti Rumah Duka YSPBA atau HBT Pekanbaru) dengan altar penghormatan.",
+            "<strong>Pembacaan Doa / Paritta:</strong> Keluarga dan pemuka agama membacakan doa pelimpahan jasa bagi mendiang.",
+            "<strong>Upacara Penghormatan Terakhir:</strong> Prosesi penghormatan keluarga besar sebelum pemberangkatan.",
+            "<strong>Kremasi atau Pemakaman:</strong> Pelaksanaan kremasi di Krematorium YSPBA/HBT dan penyimpanan abu di guci abu.",
+          ],
+        },
+      };
+
+      const formatRupiah = (angka) =>
+        "Rp " + Number(angka || 0).toLocaleString("id-ID");
+
+      function tampilkanNotifikasiMitra(tipe, pesan) {
+        const box = document.getElementById("notifikasi-mitra");
+        if (!box) return;
+        box.classList.remove(
+          "hidden",
+          "bg-emerald-50",
+          "border",
+          "border-emerald-200",
+          "text-emerald-900",
+          "bg-rose-50",
+          "border-rose-200",
+          "text-rose-800",
+        );
+        if (tipe === "sukses") {
+          box.classList.add(
+            "bg-emerald-50",
+            "border",
+            "border-emerald-200",
+            "text-emerald-900",
+          );
+        } else {
+          box.classList.add(
+            "bg-rose-50",
+            "border",
+            "border-rose-200",
+            "text-rose-800",
+          );
+        }
+        box.innerText = pesan;
+      }
+
+      function sembunyikanNotifikasiMitra() {
+        const box = document.getElementById("notifikasi-mitra");
+        if (box) {
+          box.classList.add("hidden");
+          box.innerText = "";
+        }
+      }
+
+      function perbaruiInfoKategoriMitra() {
+        const kat = document.getElementById("mtr-kategori")?.value || "";
+        const info = document.getElementById("info-kategori-mitra");
+        if (!info) return;
+        if (kat === "Lahan Makam") {
+          info.innerHTML =
+            "Akan tampil di <strong>Direktori TPU</strong> dan hasil pencarian.";
+        } else if (kat === "Ambulans") {
+          info.innerHTML =
+            "Akan tampil di kategori <strong>Ambulans Jenazah</strong>.";
+        } else {
+          info.innerHTML =
+            "Kategori <strong>Lahan Makam / TPU</strong> juga muncul di Direktori TPU.";
+        }
+      }
+
+      function sinkronkanModeFormMitra() {
+        const editId =
+          document.getElementById("mtr-edit-id")?.value.trim() || "";
+        const isEdit = editId.length > 0;
+        const banner = document.getElementById("banner-mode-edit");
+        const labelTab = document.getElementById("label-tab-form-mitra");
+        const btnSubmit = document.getElementById("btn-submit-mitra");
+
+        if (banner) {
+          banner.classList.toggle("hidden", !isEdit);
+          banner.classList.toggle("flex", isEdit);
+        }
+        if (labelTab) {
+          labelTab.innerText = isEdit ? "Edit Layanan" : "Tambah Layanan";
+        }
+        if (btnSubmit) {
+          btnSubmit.innerText = isEdit ? "Simpan Perubahan" : "Simpan Layanan";
+        }
+      }
+
+      function resetFormMitraKeTambah() {
+        const form = document.getElementById("form-tambah-mitra");
+        if (form) form.reset();
+        const editIdInput = document.getElementById("mtr-edit-id");
+        if (editIdInput) editIdInput.value = "";
+        perbaruiInfoKategoriMitra();
+        sinkronkanModeFormMitra();
+      }
+
+      function batalModeEditMitra() {
+        resetFormMitraKeTambah();
+        sembunyikanNotifikasiMitra();
+      }
+
+      function batalTambahLayanan() {
+        resetFormMitraKeTambah();
+        sembunyikanNotifikasiMitra();
+        closeModal("modal-mitra");
+      }
+
+      function pilihTabPortalMitra(tab) {
+        tabPortalMitraAktif = tab;
+        const isForm = tab === "form";
+        const formEl = document.getElementById("form-tambah-mitra");
+        const daftarEl = document.getElementById("view-daftar-mitra");
+        const btnForm = document.getElementById("tab-mitra-form");
+        const btnDaftar = document.getElementById("tab-mitra-daftar");
+
+        if (formEl) formEl.classList.toggle("hidden", !isForm);
+        if (daftarEl) daftarEl.classList.toggle("hidden", isForm);
+
+        if (btnForm) {
+          btnForm.classList.toggle("bg-white", isForm);
+          btnForm.classList.toggle("text-teal-800", isForm);
+          btnForm.classList.toggle("font-extrabold", isForm);
+          btnForm.classList.toggle("shadow-2xs", isForm);
+          btnForm.classList.toggle("font-bold", !isForm);
+          btnForm.classList.toggle("text-slate-600", !isForm);
+        }
+
+        if (btnDaftar) {
+          btnDaftar.classList.toggle("bg-white", !isForm);
+          btnDaftar.classList.toggle("text-teal-800", !isForm);
+          btnDaftar.classList.toggle("font-extrabold", !isForm);
+          btnDaftar.classList.toggle("shadow-2xs", !isForm);
+          btnDaftar.classList.toggle("font-bold", isForm);
+          btnDaftar.classList.toggle("text-slate-600", isForm);
+        }
+
+        if (!isForm) {
+          renderDaftarLayananMitra();
+        }
+      }
+
+      function perbaruiBadgeJumlahMitra() {
+        const badge = document.getElementById("badge-jumlah-layanan-mitra");
+        if (!badge) return;
+        const jumlah = (Array.isArray(semuaLayanan) ? semuaLayanan : []).filter(
+          (item) => item.kategori !== "Administrasi",
+        ).length;
+        badge.innerText = String(jumlah);
+      }
+
+      function renderDaftarLayananMitra() {
+        perbaruiBadgeJumlahMitra();
+        const container = document.getElementById("list-layanan-mitra");
+        if (!container) return;
+
+        const kataCari = (
+          document.getElementById("cari-layanan-mitra")?.value || ""
+        )
+          .trim()
+          .toLowerCase();
+        const katFilter =
+          document.getElementById("filter-kategori-mitra")?.value || "Semua";
+
+        const items = (Array.isArray(semuaLayanan) ? semuaLayanan : []).filter(
+          (item) => {
+            if (item.kategori === "Administrasi") return false;
+            const cocokKat =
+              katFilter === "Semua" || item.kategori === katFilter;
+            const cocokCari =
+              !kataCari ||
+              String(item.nama || "")
+                .toLowerCase()
+                .includes(kataCari) ||
+              String(item.lokasi || "")
+                .toLowerCase()
+                .includes(kataCari);
+            return cocokKat && cocokCari;
+          },
+        );
+
+        if (items.length === 0) {
+          container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">Tidak ada layanan yang cocok dengan filter.</div>`;
+          return;
+        }
+
+        container.innerHTML = items
+          .map(
+            (item) => `
+              <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0 space-y-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[10px] font-extrabold bg-teal-100 text-teal-800 px-2 py-0.5 rounded-md">${escapeHtml(item.kategori)}</span>
+                    <span class="text-[10px] font-bold bg-white border border-slate-200 text-slate-600 px-2 py-0.5 rounded-md">${escapeHtml(item.agama || "Umum")}</span>
+                  </div>
+                  <div class="font-extrabold text-xs text-slate-900 leading-snug">${escapeHtml(item.nama)}</div>
+                  <div class="text-[11px] text-slate-500 truncate">${escapeHtml(item.lokasi || "Kota Pekanbaru")}</div>
+                  <div class="font-extrabold text-xs text-teal-800">${formatRupiah(item.harga)}</div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                  <button
+                    type="button"
+                    onclick="mulaiEditLayananMitra(${Number(item.id)})"
+                    class="border border-teal-700 text-teal-800 hover:bg-teal-50 font-bold px-3 py-1.5 rounded-xl text-[11px] transition cursor-pointer"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    onclick="hapusLayananMitra(${Number(item.id)})"
+                    class="border border-rose-300 text-rose-700 hover:bg-rose-50 font-bold px-3 py-1.5 rounded-xl text-[11px] transition cursor-pointer"
+                  >
+                    Hapus
+                  </button>
+                </div>
+              </div>
+            `,
+          )
+          .join("");
+      }
+
+      function mulaiEditLayananMitra(id) {
+        const item = semuaLayanan.find((x) => Number(x.id) === Number(id));
+        if (!item) return;
+
+        sembunyikanNotifikasiMitra();
+        pilihTabPortalMitra("form");
+
+        document.getElementById("mtr-edit-id").value = String(item.id);
+        document.getElementById("mtr-nama").value = item.nama || "";
+        document.getElementById("mtr-kategori").value = item.kategori || "";
+        document.getElementById("mtr-harga").value = Number(item.harga || 0);
+        document.getElementById("mtr-lokasi").value = item.lokasi || "";
+        document.getElementById("mtr-agama").value = item.agama || "Umum";
+        document.getElementById("mtr-deskripsi").value = item.deskripsi || "";
+
+        perbaruiInfoKategoriMitra();
+        sinkronkanModeFormMitra();
+      }
+
+      async function hapusLayananMitra(id) {
+        const target = semuaLayanan.find((x) => Number(x.id) === Number(id));
+        if (!target) return;
+
+        const yakin = window.confirm(
+          `Hapus layanan "${target.nama}" dari katalog?`,
+        );
+        if (!yakin) return;
+
+        sembunyikanNotifikasiMitra();
+
+        try {
+          const res = await fetch(`/api/layanan/${encodeURIComponent(id)}`, {
+            method: "DELETE",
+            headers: getMitraHeaders(),
+          });
+
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            tampilkanNotifikasiMitra(
+              "error",
+              errData.error || "Gagal menghapus layanan di server/database.",
+            );
+            return;
+          }
+        } catch (e) {
+          tampilkanNotifikasiMitra(
+            "error",
+            "Tidak dapat terhubung ke server. Pastikan server Node.js berjalan.",
+          );
+          return;
+        }
+
+        await muatLayanan();
+
+        const currentEditId =
+          document.getElementById("mtr-edit-id")?.value.trim() || "";
+        if (currentEditId && Number(currentEditId) === Number(id)) {
+          resetFormMitraKeTambah();
+        }
+
+        renderDaftarLayananMitra();
+        tampilkanNotifikasiMitra(
+          "sukses",
+          `Layanan "${target.nama}" telah dihapus dari katalog & database.`,
+        );
+      }
+
+      function sinkronkanTampilanMitra() {
+        const sesi = JSON.parse(
+          sessionStorage.getItem("sesi_mitra_gokem") || "null",
+        );
+        const formLogin = document.getElementById("form-login-mitra");
+        const panelTerverifikasi = document.getElementById(
+          "panel-mitra-terverifikasi",
+        );
+        const judul = document.getElementById("judul-modal-mitra");
+        const btnLogout = document.getElementById("btn-logout-mitra");
+        const labelUser = document.getElementById("label-user-mitra");
+
+        if (!formLogin || !panelTerverifikasi) return;
+
+        if (sesi && sesi.user) {
+          formLogin.classList.add("hidden");
+          panelTerverifikasi.classList.remove("hidden");
+          btnLogout?.classList.remove("hidden");
+          sembunyikanNotifikasiMitra();
+          perbaruiInfoKategoriMitra();
+          sinkronkanModeFormMitra();
+          perbaruiBadgeJumlahMitra();
+          pilihTabPortalMitra(tabPortalMitraAktif);
+          if (judul) judul.innerText = "Portal Mitra TPU & Penyedia Layanan";
+          if (labelUser) labelUser.innerText = `${sesi.nama} (${sesi.user})`;
+        } else {
+          formLogin.classList.remove("hidden");
+          panelTerverifikasi.classList.add("hidden");
+          btnLogout?.classList.add("hidden");
+          if (judul) judul.innerText = "Login Admin / Mitra TPU";
+        }
+      }
+
+      function prosesLoginMitra(e) {
+        e.preventDefault();
+        const userInput = document
+          .getElementById("login-mitra-user")
+          .value.trim()
+          .toLowerCase();
+        const passInput = document.getElementById("login-mitra-pass").value;
+        const errEl = document.getElementById("login-mitra-error");
+
+        const cocok = AKUN_MITRA_DEMO.find(
+          (ak) => ak.user.toLowerCase() === userInput && ak.pass === passInput,
+        );
+
+        if (!cocok) {
+          errEl.innerText = "Username atau password admin/mitra tidak sesuai.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+
+        errEl.classList.add("hidden");
+        sessionStorage.setItem("sesi_mitra_gokem", JSON.stringify(cocok));
+        document.getElementById("form-login-mitra").reset();
+        tabPortalMitraAktif = "form";
+        sinkronkanTampilanMitra();
+        lucide.createIcons();
+      }
+
+      function logoutMitra() {
+        sessionStorage.removeItem("sesi_mitra_gokem");
+        resetFormMitraKeTambah();
+        sinkronkanTampilanMitra();
+      }
+
+      function perbaruiBadgePesananSaya() {
+        const badge = document.getElementById("badge-pesanan-saya");
+        if (!badge) return;
+        if (daftarPesananLokal.length > 0) {
+          badge.innerText = String(daftarPesananLokal.length);
+          badge.classList.remove("hidden");
+          badge.classList.add("flex");
+        } else {
+          badge.innerText = "0";
+          badge.classList.add("hidden");
+          badge.classList.remove("flex");
+        }
+      }
+
+      function buatRingkasanPesananAlaShopee(detail) {
+        if (!detail) return "";
+        const itemsHtml = (detail.items || [])
+          .map(
+            (item) => `
+              <div class="flex items-start justify-between gap-2.5 py-2 border-b border-slate-200/80 last:border-b-0">
+                <div class="min-w-0">
+                  <div class="font-extrabold text-slate-900 leading-snug">${escapeHtml(item.nama)}</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Variasi: <span class="font-semibold text-slate-700">${escapeHtml(item.variasi || "-")}</span></div>
+                  ${item.catatan ? `<div class="text-[10px] text-teal-800 bg-teal-100/70 rounded px-2 py-0.5 mt-1 inline-block">Catatan: ${escapeHtml(item.catatan)}</div>` : ""}
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="font-extrabold text-teal-800">${formatRupiah(item.harga)}</div>
+                  <div class="text-[10px] text-slate-400">x1</div>
+                </div>
+              </div>
+            `,
+          )
+          .join("");
+
+        return `
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200">
+            <span class="font-extrabold text-slate-800 flex items-center gap-1.5">
+              <i data-lucide="package-check" class="w-4 h-4 text-teal-700"></i>
+              Pesanan Baru Diterima
+            </span>
+            <span id="status-pesanan-terakhir" class="text-[10px] font-extrabold ${
+              detail.status === "Terkonfirmasi"
+                ? "bg-emerald-100 text-emerald-800"
+                : "bg-amber-100 text-amber-800"
+            } px-2.5 py-0.5 rounded-full">
+              ${escapeHtml(detail.status || "Menunggu Pembayaran")}
+            </span>
+          </div>
+
+          <div class="divide-y divide-slate-100">${itemsHtml}</div>
+
+          <div class="bg-white rounded-xl p-2.5 border border-slate-200/90 space-y-1 text-[11px]">
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500">Almarhum/ah:</span>
+              <span class="font-extrabold text-slate-800 text-right">${escapeHtml(detail.almarhum)}</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500">Pemesan:</span>
+              <span class="font-semibold text-slate-700 text-right">${escapeHtml(detail.pemesan)} (${escapeHtml(detail.hp)})</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500 shrink-0">Lokasi/Alamat:</span>
+              <span class="font-semibold text-slate-700 text-right line-clamp-2">${escapeHtml(detail.alamat)}</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500">Metode Bayar:</span>
+              <span class="font-bold text-teal-800 text-right">${escapeHtml(detail.metode)}</span>
+            </div>
+            ${
+              detail.subsidi
+                ? `<div class="flex justify-between gap-2 text-amber-800">
+                     <span>Voucher Subsidi Sosial:</span>
+                     <span class="font-extrabold">- Rp 150.000</span>
+                   </div>`
+                : ""
+            }
+            <div class="flex justify-between gap-2 pt-1.5 border-t border-slate-100 text-xs">
+              <span class="font-extrabold text-slate-800">Total Pesanan (${(detail.items || []).length} layanan):</span>
+              <span class="font-extrabold text-teal-800">${formatRupiah(detail.total)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function buatSvgQris(teksPayload) {
+        const size = 25;
+        const matrix = Array.from({ length: size }, () =>
+          Array(size).fill(false),
+        );
+
+        const gambarFinder = (r0, c0) => {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = r0 + r;
+              const cc = c0 + c;
+              if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+              const diLuar = r === -1 || r === 7 || c === -1 || c === 7;
+              const diPinggir = r === 0 || r === 6 || c === 0 || c === 6;
+              const diTengah = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              matrix[rr][cc] = !diLuar && (diPinggir || diTengah);
+            }
+          }
+        };
+
+        gambarFinder(0, 0);
+        gambarFinder(0, size - 7);
+        gambarFinder(size - 7, 0);
+
+        for (let i = 8; i < size - 8; i++) {
+          matrix[6][i] = i % 2 === 0;
+          matrix[i][6] = i % 2 === 0;
+        }
+
+        const isReserved = (r, c) => {
+          if (r <= 8 && c <= 8) return true;
+          if (r <= 8 && c >= size - 8) return true;
+          if (r >= size - 8 && c <= 8) return true;
+          if (r === 6 || c === 6) return true;
+          return false;
+        };
+
+        let hash = 2166136261;
+        for (let i = 0; i < teksPayload.length; i++) {
+          hash ^= teksPayload.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+
+        const bits = [];
+        for (let i = 0; i < teksPayload.length; i++) {
+          const code = teksPayload.charCodeAt(i);
+          for (let b = 7; b >= 0; b--) {
+            bits.push(((code >> b) & 1) === 1);
+          }
+        }
+
+        let bitIdx = 0;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (isReserved(r, c)) continue;
+            let val;
+            if (bitIdx < bits.length) {
+              val = bits[bitIdx++];
+            } else {
+              const mix =
+                (hash >>> ((r * size + c) % 24)) ^ ((r * 31 + c * 17) & 255);
+              val = (mix & 1) === 1;
+            }
+            if ((r + c) % 2 === 0) val = !val;
+            matrix[r][c] = val;
+          }
+        }
+
+        const cell = 6;
+        const pad = 10;
+        const totalPx = size * cell + pad * 2;
+        let rects = `<rect width="${totalPx}" height="${totalPx}" fill="#ffffff" rx="8"/>`;
+
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (matrix[r][c]) {
+              const x = pad + c * cell;
+              const y = pad + r * cell;
+              rects += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="#0f172a"/>`;
+            }
+          }
+        }
+
+        return `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalPx} ${totalPx}" class="mx-auto w-36 h-36 rounded-xl border border-slate-200 bg-white shadow-2xs">
+            ${rects}
+          </svg>
+        `;
+      }
+
+      function mainkanBunyiTerkonfirmasi() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+
+          [587.33, 880].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+
+            gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(
+              0.18,
+              now + idx * 0.14 + 0.02,
+            );
+            gain.gain.exponentialRampToValueAtTime(
+              0.0001,
+              now + idx * 0.14 + 0.28,
+            );
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.14);
+            osc.stop(now + idx * 0.14 + 0.3);
+          });
+        } catch (e) {}
+      }
+
+      async function sinkronkanPesananDariDB() {
+        try {
+          const res = await fetch("/api/pesanan");
+          if (res.ok) {
+            const rows = await res.json();
+            if (Array.isArray(rows)) {
+              daftarPesananLokal = rows;
+              perbaruiBadgePesananSaya();
+
+              const modalPesanan =
+                document.getElementById("modal-pesanan-saya");
+              if (modalPesanan && !modalPesanan.classList.contains("hidden")) {
+                renderPesananSaya();
+              }
+            }
+          }
+        } catch (e) {
+          console.warn("Gagal sinkronkan pesanan dari database:", e);
+        }
+      }
+
+      async function tandaiDanaMasuk(kodeBooking, totalRupiahText = "") {
+        const kode =
+          kodeBooking ||
+          kodeBookingTerakhir ||
+          document.getElementById("qris-kode").innerText.trim();
+        if (!kode) return;
+
+        try {
+          const res = await fetch(
+            `/api/pesanan/${encodeURIComponent(kode)}/konfirmasi`,
+            {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ status: "Driver" }),
+            },
+          );
+          if (res.ok) {
+            await sinkronkanPesananDariDB();
+          }
+        } catch (e) {}
+
+        const targetLokal = daftarPesananLokal.find(
+          (p) => p.kode_booking === kode,
+        );
+        if (targetLokal) {
+          targetLokal.status = "Driver";
+          targetLokal.waktu_konfirmasi = new Date().toLocaleTimeString(
+            "id-ID",
+            {
+              hour: "2-digit",
+              minute: "2-digit",
+            },
+          );
+        }
+
+        if (pesananTerakhirDetail && pesananTerakhirDetail.kode === kode) {
+          pesananTerakhirDetail.status = "Terkonfirmasi";
+        }
+
+        mainkanBunyiTerkonfirmasi();
+
+        closeModal("modal-qris");
+        bukaPesananSaya("Driver");
+      }
+
+      async function muatLayanan() {
+        try {
+          const res = await fetch("/api/layanan");
+          if (res.ok) {
+            const dataDb = await res.json();
+            if (Array.isArray(dataDb) && dataDb.length > 0) {
+              semuaLayanan = dataDb;
+            } else {
+              semuaLayanan = [...dataDefaultLayanan];
+            }
+          }
+        } catch (e) {
+          semuaLayanan = [...dataDefaultLayanan];
+        }
+        perbaruiBadgeJumlahMitra();
+        filterLayanan();
+      }
+
+      function pilihKategori(kat, el) {
+        kategoriAktif = kat;
+        document.querySelectorAll(".kat-btn").forEach((btn) => {
+          btn.classList.remove(
+            "border-2",
+            "border-teal-600",
+            "bg-teal-50/70",
+            "text-teal-900",
+          );
+          btn.classList.add("border", "border-slate-200");
+        });
+        if (el) {
+          el.classList.remove("border", "border-slate-200");
+          el.classList.add(
+            "border-2",
+            "border-teal-600",
+            "bg-teal-50/70",
+            "text-teal-900",
+          );
+        }
+        filterLayanan();
+      }
+
+      function aksesCepatLayanan(kata) {
+        document.getElementById("input-cari").value = kata;
+        filterLayanan();
+        document
+          .getElementById("bagian-katalog")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function resetFilter() {
+        kategoriAktif = "Semua";
+        document.getElementById("input-cari").value = "";
+        document.getElementById("filter-agama").value = "Semua";
+        const firstBtn = document.querySelector(".kat-btn");
+        if (firstBtn) pilihKategori("Semua", firstBtn);
+        else filterLayanan();
+      }
+
+      function jalankanPencarian() {
+        filterLayanan();
+        document
+          .getElementById("bagian-katalog")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function filterLayanan() {
+        const inputCari = document.getElementById("input-cari");
+        const selectAgama = document.getElementById("filter-agama");
+        const selectUrut = document.getElementById("urutkan-harga");
+
+        const cari = (inputCari ? inputCari.value : "").trim().toLowerCase();
+        const agama = selectAgama ? selectAgama.value : "Semua";
+        const urut = selectUrut ? selectUrut.value : "populer";
+
+        let hasil = (Array.isArray(semuaLayanan) ? semuaLayanan : []).filter(
+          (item) => {
+            if (item.kategori === "Administrasi") return false;
+
+            const cocokCari =
+              !cari ||
+              String(item.nama || "")
+                .toLowerCase()
+                .includes(cari) ||
+              String(item.lokasi || "")
+                .toLowerCase()
+                .includes(cari) ||
+              String(item.kategori || "")
+                .toLowerCase()
+                .includes(cari);
+
+            const cocokKat =
+              cari.length > 0 ||
+              (kategoriAktif === "Semua" && item.kategori !== "Lahan Makam") ||
+              item.kategori === kategoriAktif;
+
+            const agamaItem = String(item.agama || "");
+            const cocokAgama =
+              agama === "Semua" ||
+              agamaItem.includes(agama) ||
+              agamaItem === "Semua Agama" ||
+              (agama === "Umum" && agamaItem === "Umum");
+
+            return cocokKat && cocokCari && cocokAgama;
+          },
+        );
+
+        if (urut === "termurah")
+          hasil.sort((a, b) => Number(a.harga) - Number(b.harga));
+        else if (urut === "termahal")
+          hasil.sort((a, b) => Number(b.harga) - Number(a.harga));
+        else
+          hasil.sort((a, b) => Number(b.terjual || 0) - Number(a.terjual || 0));
+
+        const labelJumlah = document.getElementById("jumlah-hasil");
+        if (labelJumlah) {
+          labelJumlah.innerText = `Menampilkan ${hasil.length} layanan`;
+        }
+        renderGrid(hasil);
+      }
+
+      function renderGrid(list) {
+        const grid = document.getElementById("grid-layanan");
+        if (list.length === 0) {
+          grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-12 text-center text-slate-400 text-sm border border-slate-200">Layanan tidak ditemukan untuk kriteria pencarian tersebut.</div>`;
+          return;
+        }
+        grid.innerHTML = list
+          .map((item) => {
+            const tema = dapatkanTemaKartu(item);
+            const diskon =
+              item.harga_coret && item.harga_coret > item.harga
+                ? Math.round(
+                    ((item.harga_coret - item.harga) / item.harga_coret) * 100,
+                  )
+                : 0;
+            const lokasiRingkas = ringkasLokasiKartu(item.lokasi);
+            const ratingVal = item.rating || "4.9";
+            const terjualVal = item.terjual ?? 50;
+
+            return `
+                <div onclick="bukaDetail(${Number(item.id)})" class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden cursor-pointer card-product flex flex-col justify-between group">
+                    <div>
+                        <div class="bg-gradient-to-br ${tema.bg} p-4 text-white relative overflow-hidden">
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider bg-black/25 backdrop-blur-xs px-2.5 py-1 rounded-lg">${escapeHtml(item.kategori)}</span>
+                                ${diskon > 0 ? `<span class="text-[10px] font-extrabold bg-amber-400 text-slate-950 px-2 py-0.5 rounded-md shadow-xs">Hemat ${diskon}%</span>` : ""}
+                            </div>
+                            <div class="my-4 flex items-center justify-center relative z-10">
+                                <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-xs border border-white/25 flex items-center justify-center group-hover:scale-110 transition">
+                                    <i data-lucide="${tema.ikon}" class="w-7 h-7 text-white"></i>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-[10px] text-white/90 relative z-10">
+                                <span class="inline-flex items-center gap-1 font-semibold"><i data-lucide="badge-check" class="w-3.5 h-3.5 text-amber-300"></i> Gokem Resmi</span>
+                                <span class="bg-white/20 px-2 py-0.5 rounded font-bold">${escapeHtml(item.estimasi || "Siaga 24 Jam")}</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 space-y-2">
+                            <div class="inline-block text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">${escapeHtml(item.agama || "Umum")}</div>
+                            <h3 class="font-extrabold text-sm text-slate-900 line-clamp-2 leading-snug group-hover:text-teal-700 transition">${escapeHtml(item.nama)}</h3>
+                            <div class="pt-1">
+                                <div class="text-lg font-extrabold text-teal-700">${formatRupiah(item.harga)}</div>
+                                ${item.harga_coret ? `<div class="text-[11px] text-slate-400 line-through">${formatRupiah(item.harga_coret)}</div>` : ""}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-4 py-3 bg-slate-50/80 border-t border-slate-100 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500">
+                            <span title="${escapeHtml(item.lokasi)}" class="truncate flex items-center gap-1 font-medium">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-teal-600 shrink-0"></i> ${escapeHtml(lokasiRingkas)}
+                            </span>
+                            <span class="font-bold text-slate-700 flex items-center gap-1 shrink-0">
+                                <span class="text-amber-500">★</span> ${escapeHtml(ratingVal)} <span class="text-slate-400 font-normal">(${Number(terjualVal)})</span>
+                            </span>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="event.stopPropagation(); bukaDetail(${Number(item.id)});"
+                            class="w-full ${tema.btn} font-extrabold py-2 rounded-xl text-xs transition cursor-pointer"
+                        >
+                            Pilih Layanan
+                        </button>
+                    </div>
+                </div>
+            `;
+          })
+          .join("");
+        lucide.createIcons();
+      }
+
+      function pilihTabPanduan(agamaKey, el) {
+        document.querySelectorAll(".tab-panduan").forEach((btn) => {
+          btn.classList.remove(
+            "border-2",
+            "border-teal-700",
+            "bg-teal-50",
+            "text-teal-900",
+            "font-extrabold",
+          );
+          btn.classList.add("border", "border-slate-200", "text-slate-600");
+        });
+        if (el) {
+          el.classList.remove("border", "border-slate-200", "text-slate-600");
+          el.classList.add(
+            "border-2",
+            "border-teal-700",
+            "bg-teal-50",
+            "text-teal-900",
+            "font-extrabold",
+          );
+        }
+
+        const data = dataPanduanAgama[agamaKey] || dataPanduanAgama.Islam;
+        document.getElementById("isi-tab-panduan").innerHTML = `
+          <div class="font-extrabold text-sm text-slate-900">${data.judul}</div>
+          <ol class="list-decimal pl-5 space-y-1.5 text-slate-600 leading-relaxed">
+            ${data.langkah.map((l) => `<li>${l}</li>`).join("")}
+          </ol>
+        `;
+      }
+
+      async function kirimPengaduan(e) {
+        e.preventDefault();
+        const payload = {
+          nama_pelapor: document.getElementById("adu-nama").value.trim(),
+          no_wa: document.getElementById("adu-wa").value.trim(),
+          kategori_aduan: document.getElementById("adu-kategori").value,
+          isi_pesan: document.getElementById("adu-pesan").value.trim(),
+        };
+
+        try {
+          const res = await fetch("/api/pengaduan", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          if (res.ok) {
+            const saved = await res.json();
+            alert(
+              `Pengaduan/Bantuan berhasil dicatat di sistem dengan Kode Tiket: ${saved.kode_tiket}. Tim kami akan segera menghubungi WhatsApp ${payload.no_wa}.`,
+            );
+            e.target.reset();
+            closeModal("modal-bantuan");
+          } else {
+            const errData = await res.json().catch(() => ({}));
+            alert(errData.error || "Gagal menyimpan pengaduan ke database.");
+          }
+        } catch (err) {
+          alert("Pastikan server Node.js & PostgreSQL sedang aktif.");
+        }
+      }
+
+      function bukaDirektoriTPU() {
+        document.getElementById("cari-direktori-tpu").value = "";
+        openModal("modal-direktori-tpu");
+        renderDirektoriTPU();
+      }
+
+      function renderDirektoriTPU() {
+        const kataCari = document
+          .getElementById("cari-direktori-tpu")
+          .value.toLowerCase();
+
+        const daftarLokasi = semuaLayanan.filter(
+          (item) =>
+            (item.kategori === "Lahan Makam" ||
+              String(item.nama || "")
+                .toLowerCase()
+                .includes("tpu") ||
+              String(item.nama || "")
+                .toLowerCase()
+                .includes("krematorium") ||
+              String(item.nama || "")
+                .toLowerCase()
+                .includes("rumah duka")) &&
+            (String(item.nama || "")
+              .toLowerCase()
+              .includes(kataCari) ||
+              String(item.lokasi || "")
+                .toLowerCase()
+                .includes(kataCari)),
+        );
+
+        const container = document.getElementById("list-direktori-tpu");
+
+        if (daftarLokasi.length === 0) {
+          container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">Lokasi TPU tidak ditemukan.</div>`;
+          return;
+        }
+
+        if (
+          !tpuDipilihId ||
+          !daftarLokasi.some((item) => item.id === tpuDipilihId)
+        ) {
+          tpuDipilihId = daftarLokasi[0].id;
+        }
+
+        container.innerHTML = daftarLokasi
+          .map((item) => {
+            const aktif = item.id === tpuDipilihId;
+            return `
+              <div
+                onclick="pilihItemDirektoriTPU(${Number(item.id)})"
+                class="p-3 rounded-2xl border cursor-pointer transition ${
+                  aktif
+                    ? "border-teal-700 bg-teal-50/90 shadow-xs"
+                    : "border-slate-200 bg-white hover:border-teal-400"
+                }"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-bold text-teal-700 bg-teal-100/70 px-2 py-0.5 rounded">${escapeHtml(item.agama || "Umum")}</span>
+                  <span class="text-[11px] font-extrabold text-slate-700">${formatRupiah(item.harga)}</span>
+                </div>
+                <div class="font-extrabold text-xs text-slate-900 mt-1.5 leading-snug">${escapeHtml(item.nama)}</div>
+                <div class="text-[11px] text-slate-500 mt-1 line-clamp-2 flex items-start gap-1">
+                  <i data-lucide="map-pin" class="w-3 h-3 text-teal-600 shrink-0 mt-0.5"></i>
+                  <span>${escapeHtml(item.lokasi)}</span>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        pilihItemDirektoriTPU(tpuDipilihId, false);
+        lucide.createIcons();
+      }
+
+      function pilihItemDirektoriTPU(id, rerenderList = true) {
+        tpuDipilihId = id;
+        const item = semuaLayanan.find((x) => Number(x.id) === Number(id));
+        if (!item) return;
+
+        if (rerenderList) {
+          renderDirektoriTPU();
+          return;
+        }
+
+        document.getElementById("dir-tpu-agama").innerText =
+          `${item.kategori} • ${item.agama || "Umum"}`;
+        document.getElementById("dir-tpu-harga").innerText = formatRupiah(
+          item.harga,
+        );
+        document.getElementById("dir-tpu-nama").innerText = item.nama;
+        document.getElementById("dir-tpu-alamat").innerHTML =
+          `<i data-lucide="map-pin" class="w-3.5 h-3.5 text-teal-700 shrink-0 mt-0.5"></i> <span>${escapeHtml(item.lokasi)}</span>`;
+
+        const queryPeta = encodeURIComponent(`${item.nama}, ${item.lokasi}`);
+        document.getElementById("dir-tpu-iframe").src =
+          `https://maps.google.com/maps?q=${queryPeta}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+        document.getElementById("dir-tpu-gmaps").href =
+          `https://www.google.com/maps/search/?api=1&query=${queryPeta}`;
+
+        document.getElementById("dir-tpu-pesan").onclick = function () {
+          closeModal("modal-direktori-tpu");
+          bukaDetail(item.id);
+        };
+      }
+
+      function bukaDetail(id) {
+        layananDipilih = semuaLayanan.find((x) => Number(x.id) === Number(id));
+        if (!layananDipilih) return;
+
+        let variasiList = variasiTPUUmum;
+        if (Array.isArray(layananDipilih.variasi)) {
+          variasiList = layananDipilih.variasi;
+        } else if (typeof layananDipilih.variasi === "string") {
+          try {
+            const parsed = JSON.parse(layananDipilih.variasi);
+            if (Array.isArray(parsed) && parsed.length > 0)
+              variasiList = parsed;
+          } catch (e) {}
+        }
+        variasiDipilih = variasiList[0];
+
+        document.getElementById("det-kategori").innerText =
+          `${layananDipilih.kategori} • ${layananDipilih.agama || "Umum"}`;
+        document.getElementById("det-nama").innerText = layananDipilih.nama;
+        document.getElementById("det-lokasi").innerHTML =
+          `<i data-lucide="map-pin" class="w-3.5 h-3.5 text-teal-700 shrink-0 mt-0.5"></i> <span>Lokasi Layanan: ${escapeHtml(layananDipilih.lokasi)}</span>`;
+        document.getElementById("det-harga").innerText = formatRupiah(
+          layananDipilih.harga,
+        );
+        document.getElementById("det-harga-coret").innerText =
+          layananDipilih.harga_coret
+            ? formatRupiah(layananDipilih.harga_coret)
+            : "";
+        document.getElementById("det-deskripsi").innerText =
+          layananDipilih.deskripsi ||
+          "Layanan resmi kedukaan & pemakaman Kota Pekanbaru.";
+
+        const kataKunciPeta = encodeURIComponent(
+          `${layananDipilih.nama}, ${layananDipilih.lokasi}`,
+        );
+        document.getElementById("det-peta-iframe").src =
+          `https://maps.google.com/maps?q=${kataKunciPeta}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+        document.getElementById("det-gmaps-link").href =
+          `https://www.google.com/maps/search/?api=1&query=${kataKunciPeta}`;
+
+        const selectVariasi = document.getElementById("det-variasi-select");
+        selectVariasi.innerHTML = variasiList
+          .map(
+            (v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`,
+          )
+          .join("");
+        selectVariasi.value = variasiDipilih;
+
+        const inputCatatan = document.getElementById("det-catatan");
+        inputCatatan.value = "";
+        inputCatatan.placeholder =
+          layananDipilih.kategori === "Ambulans"
+            ? "Contoh: Jemput di RSUD / rumah duka, tujuan TPU"
+            : "Contoh: Dekat blok keluarga atau perkiraan tiba";
+
+        openModal("modal-detail");
+        lucide.createIcons();
+      }
+
+      function tambahKeKeranjang(langsungCheckout) {
+        if (!layananDipilih) return;
+        const selectEl = document.getElementById("det-variasi-select");
+        const variasiAktif = selectEl ? selectEl.value : variasiDipilih;
+        const catatan = document.getElementById("det-catatan").value.trim();
+
+        keranjang = [
+          {
+            id: layananDipilih.id,
+            nama: layananDipilih.nama,
+            kategori: layananDipilih.kategori,
+            variasi: variasiAktif,
+            harga: layananDipilih.harga,
+            harga_coret: layananDipilih.harga_coret || 0,
+            catatan: catatan,
+          },
+        ];
+        document.getElementById("det-catatan").value = "";
+        closeModal("modal-detail");
+        renderKeranjang();
+        if (langsungCheckout) openModal("modal-keranjang");
+      }
+
+      function renderKeranjang() {
+        const box = document.getElementById("list-keranjang");
+        if (keranjang.length === 0) {
+          box.innerHTML = `<div class="text-center py-8 text-xs text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">Belum ada layanan yang dipilih untuk dipesan.</div>`;
+          document.getElementById("total-bayar").innerText = "Rp 0";
+          return;
+        }
+        box.innerHTML = keranjang
+          .map(
+            (item, idx) => `
+                <div class="flex justify-between items-center p-3.5 rounded-2xl border border-slate-200 bg-slate-50/50 text-xs">
+                    <div>
+                        <div class="font-extrabold text-slate-800">${escapeHtml(item.nama)}</div>
+                        <div class="text-slate-500 mt-0.5">Paket: <span class="font-semibold text-slate-700">${escapeHtml(item.variasi)}</span></div>
+                        ${item.catatan ? `<div class="text-teal-800 bg-teal-50/80 border border-teal-100 rounded-lg px-2.5 py-1 mt-1.5 inline-block">Catatan: <span class="font-semibold">${escapeHtml(item.catatan)}</span></div>` : ""}
+                        <div class="font-extrabold text-teal-700 mt-1 text-sm">${formatRupiah(item.harga)}</div>
+                    </div>
+                    <button type="button" onclick="hapusItem(${idx})" class="text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-lg font-bold transition cursor-pointer">Hapus</button>
+                </div>
+            `,
+          )
+          .join("");
+
+        let total = keranjang.reduce(
+          (sum, item) => sum + Number(item.harga),
+          0,
+        );
+        if (document.getElementById("cek-subsidi").checked)
+          total = Math.max(0, total - 150000);
+        document.getElementById("total-bayar").innerText = formatRupiah(total);
+      }
+
+      function hapusItem(idx) {
+        keranjang.splice(idx, 1);
+        renderKeranjang();
+      }
+
+      function salinTeks(teks) {
+        navigator.clipboard?.writeText(teks);
+        alert("Berhasil disalin: " + teks);
+      }
+
+      function pilihMetodeCard(el) {
+        document.querySelectorAll(".met-card").forEach((card) => {
+          card.classList.remove("border-2", "border-teal-700", "bg-teal-50/70");
+          card.classList.add("border", "border-slate-200");
+        });
+        el.classList.remove("border", "border-slate-200");
+        el.classList.add("border-2", "border-teal-700", "bg-teal-50/70");
+      }
+
+      async function prosesCheckout() {
+        if (keranjang.length === 0)
+          return alert("Pilih layanan terlebih dahulu.");
+        const pemesan = document.getElementById("chk-pemesan").value.trim();
+        const hp = document.getElementById("chk-hp").value.trim();
+        const almarhum = document.getElementById("chk-almarhum").value.trim();
+        const alamat = document.getElementById("chk-alamat").value.trim();
+        const metodeDipilih = document.querySelector(
+          'input[name="metode_bayar"]:checked',
+        ).value;
+        const pakaiSubsidi = document.getElementById("cek-subsidi").checked;
+        const snapshotItems = keranjang.map((item) => ({ ...item }));
+
+        if (!pemesan || !hp || !almarhum || !alamat) {
+          return alert(
+            "Mohon lengkapi seluruh data penanggung jawab, almarhum, dan alamat penjemputan.",
+          );
+        }
+
+        let total = snapshotItems.reduce(
+          (sum, item) => sum + Number(item.harga),
+          0,
+        );
+        if (pakaiSubsidi) total = Math.max(0, total - 150000);
+
+        let kodeBooking = "GKM-" + Date.now().toString().slice(-6);
+        try {
+          const res = await fetch("/api/pesanan", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              nama_pemesan: pemesan,
+              no_hp: hp,
+              nama_almarhum: almarhum,
+              alamat_penjemputan: alamat,
+              item_pesanan: snapshotItems,
+              total_bayar: total,
+              metode_bayar: metodeDipilih,
+            }),
+          });
+          if (res.ok) {
+            const saved = await res.json();
+            kodeBooking = saved.kode_booking || kodeBooking;
+          } else {
+            const errData = await res.json().catch(() => ({}));
+            alert(errData.error || "Gagal menyimpan pesanan ke database.");
+          }
+        } catch (e) {
+          alert("Pastikan server Node.js & PostgreSQL sedang aktif.");
+        }
+
+        kodeBookingTerakhir = kodeBooking;
+        totalTagihanTerakhirText = formatRupiah(total);
+
+        const pesananBaruObj = {
+          kode_booking: kodeBooking,
+          nama_pemesan: pemesan,
+          no_hp: hp,
+          nama_almarhum: almarhum,
+          alamat_penjemputan: alamat,
+          item_pesanan: snapshotItems,
+          total_bayar: total,
+          metode_bayar: metodeDipilih,
+          subsidi: pakaiSubsidi,
+          status: "Menunggu Pembayaran",
+          waktu_pesan: new Date().toLocaleTimeString("id-ID", {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+        };
+
+        daftarPesananLokal.unshift(pesananBaruObj);
+        perbaruiBadgePesananSaya();
+
+        pesananTerakhirDetail = {
+          kode: kodeBooking,
+          items: snapshotItems,
+          pemesan,
+          hp,
+          almarhum,
+          alamat,
+          metode: metodeDipilih,
+          subsidi: pakaiSubsidi,
+          total,
+          status: "Menunggu Pembayaran",
+        };
+
+        document.getElementById("qris-kode").innerText = kodeBooking;
+        document.getElementById("ringkasan-pesanan-terakhir").innerHTML =
+          buatRingkasanPesananAlaShopee(pesananTerakhirDetail);
+
+        const boxBayar = document.getElementById("instruksi-pembayaran-box");
+        const angkaUnik = kodeBooking.replace(/\D/g, "").padEnd(8, "0");
+
+        if (metodeDipilih === "QRIS") {
+          const qrPayload = `QRIS|elvikrstnaa, Retail|ID1026640236893|A01|${kodeBooking}|${total}`;
+          boxBayar.innerHTML = `
+            <div>
+              <div class="text-xs font-extrabold tracking-wide text-teal-900">elvikrstnaa, Retail</div>
+              <div class="text-[11px] font-mono text-slate-500">NMID: ID1026640236893 • A01</div>
+            </div>
+            ${buatSvgQris(qrPayload)}
+            <div class="pt-0.5">
+              <div class="text-[11px] text-slate-500">Total Tagihan QRIS</div>
+              <div class="text-xl font-extrabold text-teal-800">${formatRupiah(total)}</div>
+            </div>
+          `;
+        } else if (metodeDipilih.includes("Virtual Account")) {
+          const nomorVA = `88019${angkaUnik}`;
+          boxBayar.innerHTML = `
+            <div class="text-xs font-extrabold text-teal-900 uppercase">Virtual Account Otomatis</div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+              <div class="text-[11px] text-slate-500">Nomor Virtual Account (BRI / Mandiri / BNI / BSI):</div>
+              <div class="flex items-center justify-center gap-2">
+                <span class="text-lg font-mono font-extrabold text-teal-800 tracking-wider">${nomorVA}</span>
+                <button type="button" onclick="salinTeks('${nomorVA}')" class="text-[10px] bg-teal-100 hover:bg-teal-200 text-teal-900 font-bold px-2.5 py-1 rounded-lg cursor-pointer">Salin</button>
+              </div>
+              <div class="text-[11px] font-semibold text-slate-600">a.n. Gokematian Pekanbaru • Aktif 24 Jam</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500">Total Tagihan VA</div>
+              <div class="text-xl font-extrabold text-teal-800">${formatRupiah(total)}</div>
+            </div>
+          `;
+        } else if (metodeDipilih.includes("Transfer Bank")) {
+          boxBayar.innerHTML = `
+            <div class="text-xs font-extrabold text-teal-900 uppercase">Transfer Bank Resmi Gokematian</div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200 text-left space-y-2 text-xs">
+              <div class="flex justify-between items-center">
+                <span class="text-slate-500">Bank Syariah Indonesia (BSI)</span>
+                <span class="font-mono font-extrabold text-slate-900">7188902145 <button type="button" onclick="salinTeks('7188902145')" class="ml-1 text-[10px] text-teal-700 underline cursor-pointer">Salin</button></span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-500">Bank BCA</span>
+                <span class="font-mono font-extrabold text-slate-900">8210449102 <button type="button" onclick="salinTeks('8210449102')" class="ml-1 text-[10px] text-teal-700 underline cursor-pointer">Salin</button></span>
+              </div>
+              <div class="flex justify-between border-t border-slate-100 pt-1.5">
+                <span class="text-slate-500">Atas Nama</span>
+                <span class="font-extrabold text-teal-800">Elvi Kristina / Gokem PKU</span>
+              </div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500">Total Nominal Transfer</div>
+              <div class="text-xl font-extrabold text-teal-800">${formatRupiah(total)}</div>
+            </div>
+          `;
+        } else if (metodeDipilih.includes("E-Wallet")) {
+          boxBayar.innerHTML = `
+            <div class="text-xs font-extrabold text-teal-900 uppercase">Pembayaran E-Wallet (DANA / GoPay / OVO)</div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+              <div class="text-[11px] text-slate-500">Nomor Tujuan DANA / GoPay / OVO / ShopeePay:</div>
+              <div class="flex items-center justify-center gap-2">
+                <span class="text-lg font-mono font-extrabold text-teal-800 tracking-wider">0895403259122</span>
+                <button type="button" onclick="salinTeks('0895403259122')" class="text-[10px] bg-teal-100 hover:bg-teal-200 text-teal-900 font-bold px-2.5 py-1 rounded-lg cursor-pointer">Salin</button>
+              </div>
+              <div class="text-[11px] font-bold text-slate-700">a.n. Elvi Kristina (Gokematian Pekanbaru)</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500">Total Tagihan E-Wallet</div>
+              <div class="text-xl font-extrabold text-teal-800">${formatRupiah(total)}</div>
+            </div>
+          `;
+        } else if (metodeDipilih.includes("Kartu Debit")) {
+          boxBayar.innerHTML = `
+            <div class="text-xs font-extrabold text-teal-900 uppercase">Pembayaran Kartu Debit / Kredit</div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-xs text-slate-700 space-y-1.5">
+              <div>Mendukung <strong>Visa, Mastercard, JCB, & Debit GPN</strong> (atau mesin EDC portable yang dibawa petugas ambulans).</div>
+              <div class="font-mono text-[11px] text-teal-800 font-bold">Ref Transaksi: EDC-${escapeHtml(kodeBooking)}</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500">Total Tagihan Kartu</div>
+              <div class="text-xl font-extrabold text-teal-800">${formatRupiah(total)}</div>
+            </div>
+          `;
+        } else if (metodeDipilih.includes("Gerai Retail")) {
+          const kodeRetail = `GKM${angkaUnik}`;
+          boxBayar.innerHTML = `
+            <div class="text-xs font-extrabold text-teal-900 uppercase">Bayar di Kasir Indomaret / Alfamart</div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+              <div class="text-[11px] text-slate-500">Tunjukkan Kode Pembayaran ke Kasir:</div>
+              <div class="flex items-center justify-center gap-2">
+                <span class="text-lg font-mono font-extrabold text-teal-800 tracking-wider">${kodeRetail}</span>
+                <button type="button" onclick="salinTeks('${kodeRetail}')" class="text-[10px] bg-teal-100 hover:bg-teal-200 text-teal-900 font-bold px-2.5 py-1 rounded-lg cursor-pointer">Salin</button>
+              </div>
+              <div class="text-[11px] text-slate-600">Sebutkan pembayaran <strong>Merchant Gokematian / Finpay</strong></div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500">Total Tagihan Kasir</div>
+              <div class="text-xl font-extrabold text-teal-800">${formatRupiah(total)}</div>
+            </div>
+          `;
+        } else if (metodeDipilih.includes("Angsuran Kedukaan")) {
+          const dpAwal = Math.round(total * 0.3);
+          const sisa = total - dpAwal;
+          boxBayar.innerHTML = `
+            <div class="text-xs font-extrabold text-sky-900 uppercase">Program Angsuran Kedukaan 0%</div>
+            <div class="bg-white p-3.5 rounded-xl border border-sky-200 text-left text-xs space-y-1.5">
+              <div class="flex justify-between">
+                <span class="text-slate-500">Uang Muka / DP (30%)</span>
+                <span class="font-extrabold text-teal-800">${formatRupiah(dpAwal)}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Sisa Angsuran (2x Tenor 0%)</span>
+                <span class="font-bold text-slate-800">${formatRupiah(sisa)} (${formatRupiah(Math.round(sisa / 2))}/bln)</span>
+              </div>
+              <div class="text-[11px] text-slate-500 pt-1 border-t border-slate-100">Cukup siapkan foto KTP penanggung jawab saat petugas tiba.</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500">Total Keseluruhan</div>
+              <div class="text-xl font-extrabold text-teal-800">${formatRupiah(total)}</div>
+            </div>
+          `;
+        } else {
+          boxBayar.innerHTML = `
+            <div class="text-xs font-extrabold text-amber-900 uppercase">Pembayaran Tunai di Tempat (COD)</div>
+            <div class="bg-white p-3.5 rounded-xl border border-amber-200 text-xs text-slate-700 leading-relaxed">
+              Armada ambulans / petugas lapangan kami akan segera meluncur ke lokasi penjemputan. Pembayaran dapat diserahkan langsung secara tunai kepada petugas ber-ID resmi dengan bukti kuitansi <strong>${escapeHtml(kodeBooking)}</strong>.
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500">Total Tagihan Tunai</div>
+              <div class="text-xl font-extrabold text-teal-800">${formatRupiah(total)}</div>
+            </div>
+          `;
+        }
+
+        document.getElementById("chk-pemesan").value = "";
+        document.getElementById("chk-hp").value = "";
+        document.getElementById("chk-almarhum").value = "";
+        document.getElementById("chk-alamat").value = "";
+        document.getElementById("cek-subsidi").checked = false;
+
+        await sinkronkanPesananDariDB();
+        keranjang = [];
+        closeModal("modal-keranjang");
+        openModal("modal-qris");
+        lucide.createIcons();
+      }
+
+      async function simpanLayananBaru(e) {
+        e.preventDefault();
+        sembunyikanNotifikasiMitra();
+
+        const sesi = JSON.parse(
+          sessionStorage.getItem("sesi_mitra_gokem") || "null",
+        );
+        if (!sesi || !sesi.user) {
+          sinkronkanTampilanMitra();
+          return;
+        }
+
+        const editIdRaw =
+          document.getElementById("mtr-edit-id")?.value.trim() || "";
+        const isEdit = editIdRaw.length > 0;
+        const nama = document.getElementById("mtr-nama").value.trim();
+        const kategori = document.getElementById("mtr-kategori").value.trim();
+        const hargaRaw = document.getElementById("mtr-harga").value.trim();
+        const lokasi = document.getElementById("mtr-lokasi").value.trim();
+        const agama = document.getElementById("mtr-agama").value.trim();
+        const deskripsi = document.getElementById("mtr-deskripsi").value.trim();
+
+        const harga = Number(hargaRaw);
+        const butuhLokasi =
+          kategori === "Lahan Makam" || kategori === "Ambulans";
+
+        if (!nama) {
+          tampilkanNotifikasiMitra("error", "Nama layanan wajib diisi.");
+          return;
+        }
+        if (!kategori) {
+          tampilkanNotifikasiMitra("error", "Kategori layanan wajib dipilih.");
+          return;
+        }
+        if (hargaRaw === "" || Number.isNaN(harga) || harga < 0) {
+          tampilkanNotifikasiMitra(
+            "error",
+            "Biaya resmi harus berupa angka dan tidak boleh negatif.",
+          );
+          return;
+        }
+        if (butuhLokasi && !lokasi) {
+          tampilkanNotifikasiMitra(
+            "error",
+            "Lokasi TPU atau wilayah layanan wajib diisi untuk kategori ini.",
+          );
+          return;
+        }
+
+        const payload = {
+          nama,
+          kategori,
+          harga,
+          lokasi: lokasi || "Kota Pekanbaru",
+          agama,
+          deskripsi,
+        };
+
+        if (isEdit) {
+          try {
+            const res = await fetch(
+              `/api/layanan/${encodeURIComponent(editIdRaw)}`,
+              {
+                method: "PUT",
+                headers: getMitraHeaders(),
+                body: JSON.stringify(payload),
+              },
+            );
+
+            if (!res.ok) {
+              const errData = await res.json().catch(() => ({}));
+              tampilkanNotifikasiMitra(
+                "error",
+                errData.error ||
+                  "Gagal menyimpan perubahan layanan ke server/database.",
+              );
+              return;
+            }
+
+            await muatLayanan();
+            resetFormMitraKeTambah();
+            renderDaftarLayananMitra();
+            tampilkanNotifikasiMitra(
+              "sukses",
+              `Perubahan layanan "${nama}" berhasil disimpan ke database.`,
+            );
+          } catch (err) {
+            tampilkanNotifikasiMitra(
+              "error",
+              "Tidak dapat terhubung ke server. Pastikan server Node.js sedang berjalan.",
+            );
+          }
+          return;
+        }
+
+        try {
+          const res = await fetch("/api/layanan", {
+            method: "POST",
+            headers: getMitraHeaders(),
+            body: JSON.stringify(payload),
+          });
+          if (res.ok) {
+            await muatLayanan();
+            resetFormMitraKeTambah();
+            renderDaftarLayananMitra();
+            tampilkanNotifikasiMitra(
+              "sukses",
+              `Layanan "${nama}" berhasil disimpan ke katalog & database.`,
+            );
+          } else {
+            const errData = await res.json().catch(() => ({}));
+            tampilkanNotifikasiMitra(
+              "error",
+              errData.error ||
+                "Gagal menyimpan layanan ke server/database. Silakan periksa kembali data input.",
+            );
+          }
+        } catch (err) {
+          tampilkanNotifikasiMitra(
+            "error",
+            "Tidak dapat terhubung ke server. Pastikan server Node.js sedang berjalan.",
+          );
+        }
+      }
+
+      function toggleCariPesananSaya() {
+        const bar = document.getElementById("bar-cari-pesanan-saya");
+        bar.classList.toggle("hidden");
+        if (!bar.classList.contains("hidden")) {
+          document.getElementById("input-cari-pesanan-saya").focus();
+        }
+      }
+
+      function pilihTabPesananSaya(namaTab) {
+        tabPesananSayaAktif = namaTab;
+        document.querySelectorAll(".tab-ps").forEach((btn) => {
+          if (btn.dataset.tab === namaTab) {
+            btn.classList.remove("border-transparent", "text-slate-600");
+            btn.classList.add(
+              "border-orange-600",
+              "text-orange-600",
+              "font-extrabold",
+            );
+          } else {
+            btn.classList.remove(
+              "border-orange-600",
+              "text-orange-600",
+              "font-extrabold",
+            );
+            btn.classList.add("border-transparent", "text-slate-600");
+          }
+        });
+        renderPesananSaya();
+      }
+
+      function normalisasiStatusTab(statusRaw) {
+        const s = String(statusRaw || "").toLowerCase();
+        if (s.includes("selesai")) return "Selesai";
+        if (
+          s.includes("driver") ||
+          s.includes("kirim") ||
+          s.includes("konfirm") ||
+          s.includes("lunas") ||
+          s.includes("jalan")
+        )
+          return "Driver";
+        if (s.includes("proses") || s.includes("kemas")) return "Dikemas";
+        return "Belum Bayar";
+      }
+
+      async function bukaPesananSaya(tabAwal = "Semua") {
+        openModal("modal-pesanan-saya");
+        pilihTabPesananSaya(tabAwal);
+
+        try {
+          const [resPesanan, resAduan] = await Promise.all([
+            fetch("/api/pesanan"),
+            fetch("/api/pengaduan"),
+          ]);
+          const dataPesanan = resPesanan.ok ? await resPesanan.json() : [];
+          const dataAduan = resAduan.ok ? await resAduan.json() : [];
+
+          const badgeAduan = document.getElementById("badge-aduan-shopee");
+          if (badgeAduan) badgeAduan.innerText = dataAduan.length;
+
+          if (Array.isArray(dataPesanan)) {
+            daftarPesananLokal = dataPesanan;
+            perbaruiBadgePesananSaya();
+            renderPesananSaya();
+          }
+        } catch (e) {}
+      }
+
+      function tandaiPesananSelesai(kodeBooking) {
+        kodePesananAkanDiselesaikan = kodeBooking;
+        const labelKode = document.getElementById("info-kode-selesai");
+        if (labelKode) labelKode.innerText = `Kode Booking: ${kodeBooking}`;
+
+        const btnYa = document.getElementById("btn-konfirmasi-selesai-ya");
+        if (btnYa) {
+          btnYa.onclick = async function () {
+            try {
+              const res = await fetch(
+                `/api/pesanan/${encodeURIComponent(kodePesananAkanDiselesaikan)}/selesai`,
+                {
+                  method: "PATCH",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ status: "Selesai" }),
+                },
+              );
+              if (res.ok) {
+                await sinkronkanPesananDariDB();
+              }
+            } catch (e) {}
+
+            const target = daftarPesananLokal.find(
+              (p) => p.kode_booking === kodePesananAkanDiselesaikan,
+            );
+            if (target) {
+              target.status = "Selesai";
+            }
+            closeModal("modal-konfirmasi-selesai");
+            pilihTabPesananSaya("Selesai");
+          };
+        }
+
+        openModal("modal-konfirmasi-selesai");
+      }
+
+      function bukaLacakPesanan(kodeBooking) {
+        const p = daftarPesananLokal.find(
+          (item) => item.kode_booking === kodeBooking,
+        );
+        if (!p) return;
+
+        const statusTab = normalisasiStatusTab(p.status);
+        const sudahBayar = statusTab !== "Belum Bayar";
+        const sedangDiproses =
+          statusTab === "Dikemas" ||
+          statusTab === "Driver" ||
+          statusTab === "Selesai";
+        const dalamPerjalanan =
+          statusTab === "Driver" || statusTab === "Selesai";
+        const sudahSelesai = statusTab === "Selesai";
+
+        const langkahTimeline = [
+          {
+            judul: "1. Pesanan dibuat",
+            sub: "Permintaan layanan berhasil diterima.",
+            aktif: true,
+            sedangBerjalan: false,
+          },
+          {
+            judul: "2. Pembayaran dikonfirmasi",
+            sub: "Pembayaran telah diverifikasi.",
+            aktif: sudahBayar,
+            sedangBerjalan: false,
+          },
+          {
+            judul: "3. Layanan sedang diproses",
+            sub: "Petugas sedang menyiapkan layanan.",
+            aktif: sedangDiproses,
+            sedangBerjalan: statusTab === "Dikemas",
+          },
+          {
+            judul: "4. Driver dalam perjalanan",
+            sub: "Driver sedang menuju lokasi Anda.",
+            aktif: dalamPerjalanan,
+            sedangBerjalan: statusTab === "Driver",
+          },
+          {
+            judul: "5. Layanan selesai",
+            sub: "Pesanan akan ditutup setelah layanan selesai.",
+            aktif: sudahSelesai,
+            sedangBerjalan: false,
+          },
+        ];
+
+        const timelineHtml = langkahTimeline
+          .map((step, idx) => {
+            const garisBawah =
+              idx < langkahTimeline.length - 1
+                ? `<span class="w-0.5 flex-1 ${step.aktif ? "bg-emerald-500" : "bg-slate-200"} my-1"></span>`
+                : "";
+
+            const lingkaran = step.aktif
+              ? `<span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 ${step.sedangBerjalan ? "ring-4 ring-emerald-100" : ""}">✓</span>`
+              : `<span class="w-6 h-6 rounded-full border-2 border-slate-300 bg-white text-slate-400 text-[11px] font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>`;
+
+            return `
+              <div class="flex gap-3">
+                <div class="flex flex-col items-center">
+                  ${lingkaran}
+                  ${garisBawah}
+                </div>
+                <div class="pb-3.5 min-w-0">
+                  <div class="font-extrabold text-xs ${step.aktif ? "text-slate-900" : "text-slate-400"}">${step.judul}</div>
+                  <div class="text-[11px] ${step.aktif ? "text-slate-600" : "text-slate-400"} mt-0.5">${step.sub}</div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        document.getElementById("isi-lacak-pesanan").innerHTML = `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex items-center justify-between">
+            <div>
+              <div class="text-[10px] text-slate-500 font-bold">Kode Booking</div>
+              <div class="font-mono font-extrabold text-xs text-slate-900">${escapeHtml(p.kode_booking)}</div>
+            </div>
+            <span class="text-[11px] font-extrabold ${
+              sudahSelesai
+                ? "bg-emerald-100 text-emerald-800"
+                : dalamPerjalanan
+                  ? "bg-amber-100 text-amber-800"
+                  : "bg-slate-200 text-slate-700"
+            } px-3 py-1 rounded-full">
+              ${sudahSelesai ? "Layanan Selesai" : dalamPerjalanan ? "Driver Dalam Perjalanan" : "Status Pesanan"}
+            </span>
+          </div>
+
+          <div class="pt-1">
+            <div class="text-xs font-extrabold text-slate-800 mb-3">Status Pesanan</div>
+            <div>${timelineHtml}</div>
+          </div>
+        `;
+
+        openModal("modal-lacak-pesanan");
+        lucide.createIcons();
+      }
+
+      function renderPesananSaya() {
+        const container = document.getElementById("isi-pesanan-saya");
+        const kataCari = (
+          document.getElementById("input-cari-pesanan-saya")?.value || ""
+        ).toLowerCase();
+
+        const daftarTersaring = daftarPesananLokal.filter((p) => {
+          const kategoriStatus = normalisasiStatusTab(p.status);
+          const cocokTab =
+            tabPesananSayaAktif === "Semua" ||
+            kategoriStatus === tabPesananSayaAktif;
+
+          const itemsArr = Array.isArray(p.item_pesanan)
+            ? p.item_pesanan
+            : typeof p.item_pesanan === "string"
+              ? JSON.parse(p.item_pesanan || "[]")
+              : [];
+
+          const teksItem = itemsArr.map((i) => i.nama).join(" ");
+          const cocokCari =
+            !kataCari ||
+            String(p.kode_booking || "")
+              .toLowerCase()
+              .includes(kataCari) ||
+            String(p.nama_almarhum || "")
+              .toLowerCase()
+              .includes(kataCari) ||
+            teksItem.toLowerCase().includes(kataCari);
+
+          return cocokTab && cocokCari;
+        });
+
+        if (daftarTersaring.length === 0) {
+          container.innerHTML = `
+            <div class="bg-white rounded-2xl p-10 text-center space-y-2 border border-slate-200/80">
+              <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                <i data-lucide="clipboard-list" class="w-6 h-6"></i>
+              </div>
+              <div class="font-extrabold text-slate-700 text-sm">Belum ada pesanan di tab "${tabPesananSayaAktif === "Dikemas" ? "Diproses" : tabPesananSayaAktif === "Driver" ? "Dalam Perjalanan" : tabPesananSayaAktif}"</div>
+              <div class="text-slate-400 text-xs">Pesanan layanan kedukaan Anda akan tampil rapi di sini setelah checkout.</div>
+            </div>
+          `;
+          lucide.createIcons();
+          return;
+        }
+
+        container.innerHTML = daftarTersaring
+          .map((p) => {
+            const itemsArr = Array.isArray(p.item_pesanan)
+              ? p.item_pesanan
+              : typeof p.item_pesanan === "string"
+                ? JSON.parse(p.item_pesanan || "[]")
+                : [];
+
+            const statusTab = normalisasiStatusTab(p.status);
+            const labelStatusShopee =
+              statusTab === "Driver"
+                ? "Dalam Perjalanan"
+                : statusTab === "Selesai"
+                  ? "Selesai"
+                  : statusTab === "Dikemas"
+                    ? "Diproses"
+                    : "Belum Bayar";
+
+            const warnaStatusShopee =
+              statusTab === "Selesai" ? "text-emerald-600" : "text-orange-600";
+
+            const infoHijauJudul =
+              statusTab === "Selesai"
+                ? "Layanan selesai"
+                : statusTab === "Driver"
+                  ? "Driver sedang menuju lokasi • Estimasi tiba 15–25 menit"
+                  : statusTab === "Dikemas"
+                    ? "Layanan sedang diproses"
+                    : "Menunggu pembayaran";
+
+            const infoHijauSub =
+              statusTab === "Selesai"
+                ? "Pesanan layanan telah selesai dilaksanakan."
+                : statusTab === "Driver"
+                  ? "Driver sedang dalam perjalanan menuju lokasi penjemputan yang telah ditentukan."
+                  : "Pantau tahapan proses layanan pada timeline perjalanan.";
+
+            const barisProdukHtml = itemsArr
+              .map((it) => {
+                const tema = temaKategori[it.kategori] || {
+                  bg: "from-teal-600 to-emerald-700",
+                  ikon: "heart-handshake",
+                };
+                const hargaCoret =
+                  it.harga_coret && Number(it.harga_coret) > Number(it.harga)
+                    ? Number(it.harga_coret)
+                    : 0;
+
+                return `
+                  <div class="flex gap-3 py-2.5 border-b border-slate-100 last:border-b-0">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br ${tema.bg} text-white flex flex-col items-center justify-center shrink-0 shadow-2xs">
+                      <i data-lucide="${tema.ikon}" class="w-6 h-6"></i>
+                      <span class="text-[8px] font-extrabold uppercase mt-1 tracking-wider">GOKEM</span>
+                    </div>
+                    <div class="flex-1 min-w-0 flex flex-col justify-between">
+                      <div>
+                        <div class="font-bold text-slate-900 text-xs sm:text-[13px] truncate">${escapeHtml(it.nama)}</div>
+                        <div class="flex items-center justify-between text-[11px] text-slate-400 mt-0.5">
+                          <span class="truncate pr-2">${escapeHtml(it.variasi || "Paket Resmi")}${it.catatan ? ` • ${escapeHtml(it.catatan)}` : ""}</span>
+                          <span class="shrink-0 font-semibold text-slate-500">x1</span>
+                        </div>
+                      </div>
+                      <div class="flex items-baseline justify-end gap-1.5 mt-2">
+                        ${hargaCoret ? `<span class="text-[11px] text-slate-400 line-through">${formatRupiah(hargaCoret)}</span>` : ""}
+                        <span class="font-extrabold text-slate-900 text-xs sm:text-[13px]">${formatRupiah(it.harga)}</span>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("");
+
+            const kodeSafe = escapeHtml(p.kode_booking);
+
+            return `
+              <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-2xs border border-slate-200/80 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 pb-1">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="bg-emerald-600 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-xs tracking-tight shrink-0">Resmi</span>
+                    <span class="font-extrabold text-slate-900 text-xs truncate">Gokematian Pekanbaru</span>
+                    <span class="bg-orange-500 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-xs shrink-0">SIAGA 24J</span>
+                  </div>
+                  <span class="${warnaStatusShopee} font-bold text-xs shrink-0">${labelStatusShopee}</span>
+                </div>
+
+                <div>${barisProdukHtml}</div>
+
+                <div class="text-right text-xs text-slate-700 pt-0.5">
+                  Total ${itemsArr.length} layanan:
+                  <span class="font-extrabold text-slate-900 text-sm ml-1">${formatRupiah(p.total_bayar)}</span>
+                </div>
+
+                <div
+                  onclick="bukaLacakPesanan('${kodeSafe}')"
+                  class="bg-emerald-50/90 hover:bg-emerald-100/80 border border-emerald-200/70 rounded-xl p-3 flex items-center justify-between gap-3 cursor-pointer transition"
+                >
+                  <div class="min-w-0">
+                    <div class="font-extrabold text-emerald-800 text-xs">${infoHijauJudul}</div>
+                    <div class="text-[11px] text-slate-600 mt-0.5">${infoHijauSub}</div>
+                  </div>
+                  <span class="shrink-0 text-[11px] font-extrabold text-emerald-700 bg-white border border-emerald-200 px-3 py-1.5 rounded-lg">
+                    Lihat Perjalanan →
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-1">
+                  <span class="font-mono text-[10px] text-slate-400">${kodeSafe}</span>
+                  <div class="flex items-center gap-2">
+                    ${
+                      statusTab === "Belum Bayar"
+                        ? `<button
+                             type="button"
+                             onclick="tandaiDanaMasuk('${kodeSafe}', '${formatRupiah(p.total_bayar)}')"
+                             class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-4 py-1.5 rounded-lg text-xs transition cursor-pointer"
+                           >
+                             Konfirmasi Bayar
+                           </button>`
+                        : ""
+                    }
+                    ${
+                      statusTab === "Driver"
+                        ? `<button
+                             type="button"
+                             onclick="tandaiPesananSelesai('${kodeSafe}')"
+                             class="border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold px-3.5 py-1.5 rounded-lg text-xs transition cursor-pointer"
+                           >
+                             Pesanan Selesai
+                           </button>`
+                        : ""
+                    }
+                    <button
+                      type="button"
+                      onclick="bukaLacakPesanan('${kodeSafe}')"
+                      class="border border-orange-500 text-orange-600 hover:bg-orange-50 font-bold px-5 py-1.5 rounded-lg text-xs transition cursor-pointer"
+                    >
+                      Lacak
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        lucide.createIcons();
+      }
+
+      async function lihatRiwayatPesanan() {
+        bukaPesananSaya("Semua");
+      }
+
+      function bukaAmbulansDarurat() {
+        const layananAmbulans = semuaLayanan.find(
+          (item) => item.kategori === "Ambulans",
+        );
+        if (layananAmbulans) {
+          bukaDetail(layananAmbulans.id);
+        } else {
+          const tombolAmbulans = document.querySelectorAll(".kat-btn")[1];
+          pilihKategori("Ambulans", tombolAmbulans);
+          document
+            .getElementById("bagian-kategori")
+            .scrollIntoView({ behavior: "smooth" });
+        }
+      }
+
+      function openModal(id) {
+        if (id === "modal-mitra") {
+          sinkronkanTampilanMitra();
+        }
+        document.getElementById(id).classList.replace("hidden", "flex");
+        lucide.createIcons();
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.replace("flex", "hidden");
+      }
+
+      setInterval(() => {
+        const jamEl = document.getElementById("jam-wib");
+        if (jamEl) {
+          jamEl.innerText = new Date().toLocaleTimeString("id-ID") + " WIB";
+        }
+      }, 1000);
+
+      pilihTabPanduan("Islam");
+      muatLayanan();
+      sinkronkanPesananDariDB();
+      perbaruiBadgePesananSaya();
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
